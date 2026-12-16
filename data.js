@@ -1,13 +1,10 @@
 const ZZS_DATA = {
-  // Nastavení PINu
   pin: "2027",
 
-  // Odkazy na formuláře a stanici
   odkazy: {
     burzaSmen: "https://forms.gle/RCfrkjFyNeHtpv9RA"
   },
 
-  // Jednotlivé WhatsApp skupiny v komunitě ZZS DĚČÍN
   whatsappSkupiny: [
     {
       nazev: "WA: ZÁVADY / MATERIÁL",
@@ -36,14 +33,12 @@ const ZZS_DATA = {
     }
   ],
 
-  // Kódy bran, závor a vjezdů (ostatní vjezdy jsou na ovladače)
   kodyBran: [
     { misto: "DPS Kamenická (Děčín)", kod: "🔑 2233 🔑", poznamka: "Klávesnice brány: klíček → 2233 → klíček" },
     { misto: "DPS Křešice", kod: "* 2233 *", poznamka: "Klávesnice brány: hvězdička → 2233 → hvězdička" }
   ],
 
-  // IČP – Identifikační čísla pracovišť (pro vykazování sekundárních převozů)
-  icpPracovist: [
+  icpStanic: [
     { pracoviste: "RZP Děčín", icp: "44001000" },
     { pracoviste: "RV Děčín", icp: "44002000" },
     { pracoviste: "RZP Rumburk", icp: "44003000" },
@@ -53,14 +48,44 @@ const ZZS_DATA = {
     { pracoviste: "RZP Česká Kamenice", icp: "44007000" }
   ],
 
-  // Telefonní seznam ZZS Děčín, KZ Nemocnice Děčín a okolí (vše v mezinárodním formátu +420)
+  icpSekundary: [
+    { nemocnice: "Masarykova nemocnice Ústí nad Labem", oddeleni: "Porodní sál", icp: "59 001 363" },
+    { nemocnice: "Masarykova nemocnice Ústí nad Labem", oddeleni: "Kardio - KARS", icp: "59 001 110" },
+    { nemocnice: "Masarykova nemocnice Ústí nad Labem", oddeleni: "Kardio - JIP", icp: "59 001 120" },
+    { nemocnice: "Masarykova nemocnice Ústí nad Labem", oddeleni: "Dětské odd. - JIP", icp: "59 001 303" },
+    { nemocnice: "Masarykova nemocnice Ústí nad Labem", oddeleni: "Dětské odd. - velké děti", icp: "59 001 302" },
+    { nemocnice: "Masarykova nemocnice Ústí nad Labem", oddeleni: "Dětské odd. - chir.", icp: "59 001 503" },
+    { nemocnice: "Masarykova nemocnice Ústí nad Labem", oddeleni: "Ortopedie - JIP", icp: "59 001 605" },
+    { nemocnice: "Masarykova nemocnice Ústí nad Labem", oddeleni: "Ortopedie - oddělení", icp: "59 001 617" },
+    { nemocnice: "Masarykova nemocnice Ústí nad Labem", oddeleni: "Stomatochirurgie", icp: "59 001 690" },
+    { nemocnice: "Masarykova nemocnice Ústí nad Labem", oddeleni: "Magnetická rezonance (MR)", icp: "59 001 802" },
+    { nemocnice: "Masarykova nemocnice Ústí nad Labem", oddeleni: "Neurologie JIP", icp: "59 001 254" },
+    { nemocnice: "Masarykova nemocnice Ústí nad Labem", oddeleni: "Gastro - ERCP", icp: "59 001 126" },
+    { nemocnice: "Masarykova nemocnice Ústí nad Labem", oddeleni: "Emergency", icp: "59 001 573" },
+    { nemocnice: "Masarykova nemocnice Ústí nad Labem", oddeleni: "Emergency - urologie", icp: "59 001 620" },
+    { nemocnice: "Masarykova nemocnice Ústí nad Labem", oddeleni: "Emergency - interna", icp: "59 001 182" },
+    { nemocnice: "Masarykova nemocnice Ústí nad Labem", oddeleni: "Emergency - chir.", icp: "59 001 400" },
+    { nemocnice: "Masarykova nemocnice Ústí nad Labem", oddeleni: "Emergency - úrazová chir.", icp: "59 001 470" },
+    { nemocnice: "Masarykova nemocnice Ústí nad Labem", oddeleni: "Emergency - neurologie", icp: "59 001 250" },
+    { nemocnice: "Masarykova nemocnice Ústí nad Labem", oddeleni: "Emergency - neurochir.", icp: "59 001 553" },
+    { nemocnice: "Masarykova nemocnice Ústí nad Labem", oddeleni: "Infekční odd. - JIP", icp: "59 001 202" },
+    { nemocnice: "Masarykova nemocnice Ústí nad Labem", oddeleni: "Infekční odd. - standard", icp: "59 001 215" },
+    { nemocnice: "Masarykova nemocnice Ústí nad Labem", oddeleni: "TRN - plicní ambul.", icp: "59 001 225" },
+    { nemocnice: "Masarykova nemocnice Ústí nad Labem", oddeleni: "ORL", icp: "59 001 653" },
+    { nemocnice: "Masarykova nemocnice Ústí nad Labem", oddeleni: "Psychiatrie", icp: "59 001 271" },
+    { nemocnice: "Jablonec nad Nisou", oddeleni: "Gastro - ERCP", icp: "53 201 115" },
+    { nemocnice: "Horní Beřkovice", oddeleni: "Psychiatrie", icp: "55 024 431" },
+    { nemocnice: "Praha – FN Královské Vinohrady", oddeleni: "Popáleniny", icp: "10 002 515" }
+  ],
+
   kontakty: [
     {
       kategorie: "Vedení základny ZZS Děčín",
       polozky: [
         { nazev: "MUDr. Jan Mareš", hlavni: "+420736235558", zalozni: "", poznamka: "Vedoucí lékař stanice Děčín" },
-        { nazev: "Vedoucí záchranářů DC", hlavni: "+420602460958", zalozni: "", poznamka: "Organizace směn záchranářů" },
-        { nazev: "Vedoucí řidičů DC", hlavni: "+420724185692", zalozni: "", poznamka: "Vozový park, technika, směny řidičů" }
+        { nazev: "Helena Janečková", hlavni: "+420725201205", zalozni: "", poznamka: "Vedoucí záchranář" },
+        { nazev: "Mgr. Bc. Jan Charvát, DiS., MBA", hlavni: "+420736773988", zalozni: "", poznamka: "Zástupce vedoucího záchranáře" },
+        { nazev: "Václav Závora", hlavni: "+420725201240", zalozni: "", poznamka: "Koordinátor řidičů" }
       ]
     },
     {
@@ -76,23 +101,21 @@ const ZZS_DATA = {
       polozky: [
         { nazev: "Konzultace – lékař ZZS Děčín", hlavni: "+420725200251", zalozni: "+420725200271", poznamka: "Konzultace terapie a směřování" },
         { nazev: "Iktový telefon – Nemocnice Děčín", hlavni: "+420603392219", zalozni: "", poznamka: "Avízo CMP / trombolýza" },
-        { nazev: "Spojovatelka – Masarykova nemocnice Ústí n. L.", hlavni: "+420477111111", zalozni: "", poznamka: "Krajská zdravotní, a.s. – přepojení" },
         { nazev: "Toxikologie (TIS Praha)", hlavni: "+420224919293", zalozni: "", poznamka: "Nepřetržitá linka otrav" },
         { nazev: "Popáleninové centrum FNKV Praha", hlavni: "+420267162441", zalozni: "", poznamka: "Konzultace popálenin" },
         { nazev: "SPIS – Psychosociální intervence", hlavni: "+420530331122", zalozni: "+420530331131", poznamka: "Podpora pro členy posádek" }
       ]
     },
     {
-      kategorie: "Nemocnice Děčín (KZ a.s.)",
+      kategorie: "Nemocnice",
       polozky: [
-        { nazev: "Urgentní příjem / Příjmová ambulance", hlavni: "+420412705700", zalozni: "+420412705111", poznamka: "Avízo příjmu a akutní stavy" },
-        { nazev: "Interní oddělení – JIP / Příjem", hlavni: "+420412705212", zalozni: "+420412705222", poznamka: "Akutní kardiologie, interní příjmy" },
-        { nazev: "Chirurgická ambulance", hlavni: "+420412705315", zalozni: "+420412705311", poznamka: "Úrazy, náhlé příhody břišní" },
-        { nazev: "ARO – Služba", hlavni: "+420412705411", zalozni: "", poznamka: "Resuscitační lůžka, UPV" },
-        { nazev: "Dětské oddělení – Příjem", hlavni: "+420412705515", zalozni: "+420412705511", poznamka: "Pediatrické příjmy" },
-        { nazev: "Gynekologicko-porodnické odd.", hlavni: "+420412705615", zalozni: "+420412705611", poznamka: "Porodní sál, akutní gynekologie" },
-        { nazev: "Neurologické oddělení", hlavni: "+420412705255", zalozni: "", poznamka: "CMP, křečové stavy" },
-        { nazev: "Spojovatelka Nemocnice Děčín", hlavni: "+420412705111", zalozni: "", poznamka: "Přepojení na ostatní stanice" }
+        { nazev: "Spojovatelka – Nemocnice Děčín", hlavni: "+420412705111", zalozni: "", poznamka: "Přepojení na ostatní stanice" },
+        { nazev: "Spojovatelka – Masarykova nemocnice Ústí n. L.", hlavni: "+420477111111", zalozni: "", poznamka: "Krajská zdravotní, a.s. – přepojení" },
+        { nazev: "Chirurgická ambulance (Děčín)", hlavni: "+420412705706", zalozni: "", poznamka: "Nemocnice Děčín" },
+        { nazev: "Pohotovost (Děčín)", hlavni: "+420412705708", zalozni: "", poznamka: "Nemocnice Děčín" },
+        { nazev: "Interní ambulance (Děčín)", hlavni: "+420412705710", zalozni: "", poznamka: "Nemocnice Děčín" },
+        { nazev: "Neurologická ambulance (Děčín)", hlavni: "+420412705712", zalozni: "", poznamka: "Nemocnice Děčín" },
+        { nazev: "Expektační lůžka (Děčín)", hlavni: "+420412705716", zalozni: "", poznamka: "Nemocnice Děčín" }
       ]
     },
     {
