@@ -34,7 +34,6 @@
       line-height: 1.45;
     }
 
-    /* PIN OBRAZOVKA */
     #pin-screen {
       position: fixed; inset: 0;
       background: var(--primary);
@@ -64,7 +63,6 @@
     .pin-btn:active { background: #334155; transform: scale(0.96); }
     .pin-error { color: #f87171; font-size: 13px; height: 20px; margin-top: 12px; }
 
-    /* HLAVIČKA */
     header {
       background: var(--primary);
       color: #fff;
@@ -86,7 +84,6 @@
     }
     .status-pill.offline { color: #fbbf24; }
 
-    /* OBSAH A ZÁLOŽKY */
     main { padding: 14px; max-width: 720px; margin: 0 auto; }
     .tab-content { display: none; }
     .tab-content.active { display: block; }
@@ -109,7 +106,6 @@
       margin: 18px 4px 8px;
     }
 
-    /* VYHLEDÁVÁNÍ */
     .search-box {
       width: 100%; padding: 12px 14px;
       border-radius: 12px; border: 1px solid var(--border);
@@ -117,7 +113,6 @@
       margin-bottom: 10px;
     }
 
-    /* KONTAKTY */
     .contact-row {
       display: flex; align-items: center; justify-content: space-between;
       gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--border);
@@ -136,7 +131,6 @@
     .call-btn.backup { background: #475569; font-size: 12px; padding: 6px 10px; }
     .call-btn.disabled { background: #cbd5e1; color: #475569; pointer-events: none; }
 
-    /* RYCHLÁ TLAČÍTKA & HUB */
     .hub-btn {
       display: flex; align-items: center; gap: 14px;
       background: var(--surface); border: 1px solid var(--border);
@@ -151,7 +145,6 @@
       font-size: 22px; flex-shrink: 0;
     }
 
-    /* TAHÁKY - PŘEPÍNAČ PODKATEGORIÍ */
     .sub-pills {
       display: flex; gap: 8px; overflow-x: auto;
       padding-bottom: 8px; margin-bottom: 10px;
@@ -167,7 +160,6 @@
     .cheat-panel { display: none; }
     .cheat-panel.active { display: block; }
 
-    /* TABULKY A KÓDY */
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--border); vertical-align: top; }
     th { color: var(--muted); font-size: 11px; text-transform: uppercase; }
@@ -175,10 +167,22 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       background: #f1f5f9; border: 1px solid #cbd5e1;
       padding: 4px 8px; border-radius: 8px; font-weight: 800;
-      font-size: 14px; display: inline-block;
+      font-size: 14px; display: inline-block; white-space: nowrap;
     }
 
-    /* KALKULAČKY */
+    .photo-box {
+      margin: 10px 0;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+    }
+    .photo-box img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
     .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
     .res-box {
       background: #f8fafc; border: 1px solid var(--border);
@@ -204,7 +208,6 @@
       padding: 10px 12px; border-radius: 8px; font-size: 13px; margin: 8px 0;
     }
 
-    /* SPODNÍ NAVIGACE */
     nav {
       position: fixed; bottom: 0; left: 0; right: 0;
       background: var(--surface); border-top: 1px solid var(--border);
@@ -224,7 +227,6 @@
 </head>
 <body>
 
-  <!-- PIN ZÁMEK -->
   <div id="pin-screen">
     <div class="pin-logo">🚑</div>
     <h2 class="pin-title">ZZS Děčín – Výjezd</h2>
@@ -252,7 +254,6 @@
     <div class="pin-error" id="pin-error"></div>
   </div>
 
-  <!-- HLAVIČKA -->
   <header>
     <div class="brand">
       <span class="badge-zzs">ZZS ÚK</span>
@@ -262,31 +263,37 @@
   </header>
 
   <main>
-    <!-- 1. ZÁLOŽKA: KONTAKTY -->
     <section id="tab-kontakty" class="tab-content active">
       <input type="search" id="contact-search" class="search-box" placeholder="🔍 Hledat oddělení, RZP, lékaře, pohřebku..." oninput="renderContacts()" />
       <div id="contacts-container"></div>
     </section>
 
-    <!-- 2. ZÁLOŽKA: TAHÁKY (IČP, BRÁNY, POSTUPY) -->
     <section id="tab-tahaky" class="tab-content">
       <div class="sub-pills">
-        <button class="pill active" onclick="openCheat('icp', this)">🏥 IČP stanic</button>
+        <button class="pill active" onclick="openCheat('icp', this)">🏥 IČP sekundáry</button>
         <button class="pill" onclick="openCheat('brany', this)">🔑 Kódy bran</button>
-        <button class="pill" onclick="openCheat('dok', this)">📝 Dok. RV+RZP</button>
+        <button class="pill" onclick="openCheat('dok', this)">📝 Dok. RV+RZP & ZOV</button>
+        <button class="pill" onclick="openCheat('redeni', this)">💉 Ředění léků</button>
+        <button class="pill" onclick="openCheat('porod', this)">👶 Novorozenec & Porod</button>
         <button class="pill" onclick="openCheat('cizinci', this)">🌍 Cizinci & Azyl</button>
         <button class="pill" onclick="openCheat('crafter', this)">🚐 Crafter</button>
-        <button class="pill" onclick="openCheat('stryker', this)">🛏️ Stryker</button>
+        <button class="pill" onclick="openCheat('stryker', this)">🛏️ Stryker QR</button>
         <button class="pill" onclick="openCheat('vysilacka', this)">📻 Vysílačka</button>
         <button class="pill" onclick="openCheat('umrti', this)">📄 Úmrtí / LPZ</button>
-        <button class="pill" onclick="openCheat('porod', this)">👶 Překotný porod</button>
       </div>
 
-      <!-- IČP -->
+      <!-- IČP SEKUNDÁRY + STANICE -->
       <div id="cheat-icp" class="cheat-panel active">
         <div class="card">
-          <h2>🏥 IČP výjezdových stanovišť</h2>
-          <p style="font-size:13px;color:var(--muted);margin-top:0;">Identifikační čísla pracovišť pro vykazování sekundárních převozů a dokumentaci:</p>
+          <h2>🏥 IČP pro sekundární transporty – Cílová pracoviště</h2>
+          <input type="search" id="icp-search" class="search-box" placeholder="🔍 Hledat oddělení / nemocnici (např. KARS, JIP, ERCP...)" oninput="renderIcpTables()" />
+          <table>
+            <thead><tr><th>Nemocnice / Oddělení</th><th>IČP</th></tr></thead>
+            <tbody id="icp-sek-body"></tbody>
+          </table>
+        </div>
+        <div class="card">
+          <h2>🚑 IČP výjezdových stanovišť ZZS ÚK</h2>
           <table>
             <thead><tr><th>Výjezdová skupina</th><th>IČP</th></tr></thead>
             <tbody id="icp-table-body"></tbody>
@@ -303,25 +310,31 @@
         </div>
       </div>
 
-      <!-- DOKUMENTACE RV + RZP -->
+      <!-- DOKUMENTACE RV + RZP + ZOV -->
       <div id="cheat-dok" class="cheat-panel">
         <div class="card">
-          <h2>📝 Vedení dokumentace EMD – TISK</h2>
-          <p style="font-size:12px;color:var(--muted);margin-top:0;">Kopírování tiskových a datových polí při součinnosti (Vzdělávací centrum ZZS ÚK):</p>
+          <h2>📝 Vedení dokumentace EMD – TISK & ZOV</h2>
+          <p style="font-size:12px;color:var(--muted);margin-top:0;">Kopírování tiskových, datových polí a ZOV při součinnosti (Vzdělávací centrum ZZS ÚK):</p>
 
           <div class="info-box">
             <strong>1. SPOLEČNÝ ZÁSAH RV + RZP</strong><br>
-            • <strong>RV:</strong> vede dokumentaci po celou dobu výjezdu → <strong>Přepošli RZP</strong> (nic nekopíruje).<br>
-            • <strong>RZP:</strong> přejímá dokumentaci a transportují společně:<br>
+            • <strong>RV:</strong><br>
+            &nbsp;&nbsp;– <em>ZOV:</em> vede dokumentaci po celou dobu výjezdu → <strong>Přepošli RZP</strong><br>
+            &nbsp;&nbsp;– <em>Tisková / Datová / Jiné:</em> nic nikam nekopíruj<br>
+            • <strong>RZP:</strong><br>
+            &nbsp;&nbsp;– <em>ZOV:</em> přejímá přeposlanou dokumentaci od RV a transportují společně<br>
             &nbsp;&nbsp;– <em>Tisková:</em> nic nikam nekopíruj<br>
             &nbsp;&nbsp;– <em>Datová:</em> <strong>Hlavička pacienta, Diagnóza</strong><br>
-            &nbsp;&nbsp;– <em>Status praesens:</em> zapiš <strong>„viz. záznam RV“</strong>
+            &nbsp;&nbsp;– <em>Jiné:</em> do <em>Statu praesens</em> zapiš <strong>„viz. záznam RV“</strong>
           </div>
 
           <div class="warn-box">
             <strong>2. RV NA MÍSTĚ DOVOLÁVÁ RZP</strong><br>
-            • <strong>I. RV:</strong> vede dokumentaci na místě → <strong>Přepošli RZP</strong> (nic nekopíruje).<br>
-            • <strong>II. RZP:</strong> přejímá dokumentaci a transportuje sama:<br>
+            • <strong>I. RV:</strong><br>
+            &nbsp;&nbsp;– <em>ZOV:</em> vede dokumentaci na místě a přepošle RZP → <strong>Přepošli RZP</strong><br>
+            &nbsp;&nbsp;– <em>Tisková / Datová / Jiné:</em> nic nikam nekopíruj<br>
+            • <strong>II. RZP:</strong><br>
+            &nbsp;&nbsp;– <em>ZOV:</em> přejímá přeposlanou dokumentaci od RV a transportuje sama<br>
             &nbsp;&nbsp;– <em>Tisková:</em> <strong>Nakopíruj vše od RV</strong><br>
             &nbsp;&nbsp;– <em>Datová:</em> <strong>Hlavička pacienta, Diagnóza</strong><br>
             &nbsp;&nbsp;– <em>Jiné:</em> NO + A = <strong>viz. RV</strong>; Status = pokud se nic nezmění, tak <strong>viz RV</strong> (příp. doplnit, jinak dopsat <strong>„transport bez komplikací“</strong>)
@@ -329,13 +342,99 @@
 
           <div class="alert-box">
             <strong>3. RZP NA MÍSTĚ DOVOLÁVÁ RV</strong><br>
-            • <strong>I. RZP:</strong> vede dokumentaci do příjezdu RV → <strong>Přepošli RV</strong>.<br>
-            • <strong>II. RV:</strong> ošetří, předá zpět RZP a vrací se na základnu → v datové kopíruje <strong>Hlavička pacienta, Diagnóza</strong>, zapíše <strong>„Pacient předán po zaléčení zpět do péče RZP“</strong> → <strong>Přepošli RZP</strong>.<br>
-            • <strong>RZP pokračuje do nemocnice:</strong> v tiskové dá <strong>Nakopíruj vše od RV</strong>, do <em>Statu</em> zapíše <strong>„Pacient předán zpět do péče RZP“</strong> a předává pacienta v nemocnici.
+            • <strong>I. RZP (na místě):</strong><br>
+            &nbsp;&nbsp;– <em>ZOV:</em> vede dokumentaci na místě do příjezdu RV → <strong>Přepošli RV</strong><br>
+            &nbsp;&nbsp;– <em>Tisková / Datová / Jiné:</em> nic nikam nekopíruj<br>
+            • <strong>II. RV:</strong><br>
+            &nbsp;&nbsp;– <em>ZOV:</em> RV a RZP spolu = jako předchozí stav. RV vyšetří, předá zpět RZP a vrací se na základnu → <strong>Přepošli RZP</strong><br>
+            &nbsp;&nbsp;– <em>Tisková:</em> <strong>Nakopíruj vše od RZP</strong><br>
+            &nbsp;&nbsp;– <em>Datová:</em> <strong>Hlavička pacienta, Diagnóza</strong><br>
+            &nbsp;&nbsp;– <em>Jiné:</em> <strong>„Pacient předán po zaléčení zpět do péče RZP“</strong><br>
+            • <strong>RZP (pokračuje do nemocnice):</strong><br>
+            &nbsp;&nbsp;– <em>Tisková:</em> <strong>Nakopíruj vše od RV</strong><br>
+            &nbsp;&nbsp;– <em>Jiné:</em> Status = <strong>„Pacient předán zpět do péče RZP“</strong>. RZP pokračuje v rozepsané dokumentaci a předává pacienta v nemocnici.
           </div>
         </div>
       </div>
 
+      <!-- ŘEDĚNÍ LÉKŮ -->
+      <div id="cheat-redeni" class="cheat-panel">
+        <div class="card">
+          <h2>💉 Ředění léků & Dávkování v terénu</h2>
+
+          <div class="alert-box">
+            <strong>Noradrenalin (infuze):</strong><br>
+            • <strong>1 amp do 100 ml FR</strong> → <strong>1 ml zvedá tlak o 10 Torru</strong>
+          </div>
+
+          <div class="info-box">
+            <strong>Ředění ADRENALINU u dětí (KPR):</strong><br>
+            • <strong>Novorozenec:</strong> 1 mg do <strong>100 ml FR</strong> → máme <strong>1 ml/kg</strong> (splachujeme 3–5 ml)<br>
+            • <strong>Kojenec:</strong> 1 mg do <strong>20 ml FR</strong> → máme <strong>1 ml/5 kg</strong> (splachujeme 5 ml)<br>
+            • <strong>Dítě nad 1 rok:</strong> 1 mg do <strong>10 ml FR</strong> → máme <strong>1 ml/10 kg</strong> (splachujeme 10 ml)<br>
+            • <strong>Vypadá jako dospělý:</strong> neředěný <strong>1 mg</strong> (splachujeme 20 ml)
+          </div>
+
+          <div class="info-box">
+            <strong>Adrenalin do nebulizace u dětí (laryngitida / otok DC):</strong><br>
+            • <strong>Do 10 kg:</strong> 2 amp = <strong>2 mg</strong><br>
+            • <strong>Nad 10 kg:</strong> 4 amp = <strong>4 mg</strong><br>
+            • Doplnit do <strong>5 ml FR</strong>
+          </div>
+
+          <div class="warn-box">
+            <strong>AV blok III. stupně (bradykardie):</strong><br>
+            • <strong>1. volba ATROPIN:</strong> do max. dávky <strong>3 mg = 6 amp</strong> <em>(pokud nezabere první amp, tak už další většinou nezabere)</em>.<br>
+            • <strong>2. volba ADRENALIN:</strong> <strong>1 amp do 500 ml</strong> → 1 kapka za 1 s = 60 kapek/min = <strong>6 mcg/min</strong> (cílová dávka je 2–10 mcg/min).
+          </div>
+
+          <div class="info-box">
+            <strong>Ředění GLUKÓZY u dětí (dávka 300 mg/kg, platí 200–500 mg/kg):</strong><br>
+            <em>Základ: 40% G = 1 ml = 400 mg</em><br>
+            • <strong>Dítě do 1 roku (vždy max 10% G):</strong> 5 ml 40% G + 15 ml FR = 20 ml → podat <strong>3 ml/kg</strong> dítěte<br>
+            • <strong>Dítě do 3 let (lepší 20% G):</strong> 10 ml 40% G + 10 ml FR = 20 ml → podat <strong>1,5 ml/kg</strong> dítěte<br>
+            • <strong>Dítě starší 3 let (možné 40% G):</strong> podat <strong>0,75 ml/kg</strong> dítěte
+          </div>
+
+          <div class="card" style="background:#f8fafc;margin-bottom:0;">
+            <strong>KETAMIN jako analgezie (úrazy – kolena, kotníky, zlomeniny):</strong><br>
+            <span style="font-size:13px;">• Analgetická dávka: <strong>0,25 mg/kg</strong><br>
+            • Kombinace: <strong>25 mg Ketamin + 1 mg Midazolam</strong> (na každou dávku ketaminu 1 mg midazolamu), lze zopakovat za 5–10 min.<br>
+            • Netlumí dechové centrum ani nekolabuje krevní oběh (na rozdíl od Sufenty ve vyšších dávkách).</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- NOVOROZENEC A PÉČE PO PORODU -->
+      <div id="cheat-porod" class="cheat-panel">
+        <div class="card">
+          <h2>👶 Novorozenec a péče po porodu</h2>
+          <div class="info-box">
+            <strong>Dítě je v pořádku:</strong> Osuším, zabalím, nasadím čepičku a dám mamce (dbát na teplo ve voze min. 25 °C).
+          </div>
+
+          <div class="warn-box">
+            <strong>Pupečník:</strong><br>
+            • <strong>Dítě je OK:</strong> nechám dotepat, lze milking <em>(NE pod 28. týdnů – má malé srdíčko a mohlo by objemem prasknout!)</em>.<br>
+            • <strong>Něco se mi nezdá:</strong> zaklipovat (alespoň <strong>5 cm nechat</strong>), přestřihnout a postarat se o dítě.
+          </div>
+
+          <div class="info-box">
+            <strong>Ošetření novorozence:</strong><br>
+            • <strong>Neodsáváme</strong> (lze pouze pod přímou laryngoskopií).<br>
+            • Pro monitoraci lepíme <strong>EKG 4svod</strong> (jiná monitorace nemá smysl).<br>
+            • <strong>Pod 32. týdnů NEUTÍRÁME:</strong> ošetříme pouze hlavičku + čepičku, vložíme do termo zavinovačky a potom klasicky zabalíme (nemá ještě vyvinutou kůži a narušili bychom termoregulaci).
+          </div>
+
+          <div class="alert-box">
+            <strong>Srdeční akce (hodnotit každých 30 s):</strong><br>
+            • <strong>Nad 100/min:</strong> vše v pořádku, ošetříme, dáme mamce.<br>
+            • <strong>80–60/min:</strong> stimulujeme, utíráme; pokud nepomůže, dáváme <strong>5 iniciačních vdechů</strong> – hodně pomalých, dlouhých, <strong>bez kyslíku, bez PEEP</strong>, vypodložit ramínka.<br>
+            • <strong>Pod 60/min:</strong> zahajujeme <strong>resuscitaci v poměru 3:1</strong>.<br><br>
+            <em>Pozn.:</em> Většinou se po prodechnutí zlepší – nepanikařit. Pokud se nezlepší, pokračujeme v prodechování <strong>15 vdechů á 30 s</strong> (kontrola stavu vždy po 30 s). Při nutnosti vstupu upřednostňujeme <strong>žílu (na hlavičce, v cubitě)</strong>, i.o. vstup via tibia jen v krajní nutnosti (pozor na růstové štěrbiny).
+          </div>
+        </div>
+      </div>
       <!-- CIZINCI, AZYLANTI A VĚZNI -->
       <div id="cheat-cizinci" class="cheat-panel">
         <div class="card">
@@ -374,22 +473,25 @@
         </div>
       </div>
 
-      <!-- CRAFTER -->
+      <!-- CRAFTER + FOTO HEVERU -->
       <div id="cheat-crafter" class="cheat-panel">
         <div class="card">
-          <h2>🚐 Crafter – Užitečné postupy</h2>
+          <h2>🚐 Crafter – Užitečné postupy & Uložení heveru</h2>
+
+          <div class="warn-box">
+            <strong>🛞 Uložení heveru a klíče (VYFOŤ SI TO před vyjmutím!):</strong><br>
+            Jinak nebude sedět plastový kryt heveru (máš-li pacienta, přivolej si jinou RZP).
+            <div class="photo-box">
+              <img src="hever.jpg" alt="Detail uložení heveru v Crafteru" />
+            </div>
+            <strong>Postup výměny kola:</strong> Poloha <strong>P</strong> + ruční brzda → klíček v zapalování → zvedni měchy nahoru → stiskni <strong>SERVIS</strong> → vyndej rezervu a vyměň kolo → po výměně stiskni <strong>SERVIS</strong> → stiskni <strong>MOZEK 2</strong>.
+          </div>
 
           <div class="alert-box">
             <strong>⚠️ POZOR – Startovací kabely:</strong><br>
             Baterie pod podlahou/sedadlem není klasická autobaterie, ale <strong>baterie pro nabíjení zástavby</strong> – <strong>NIKDY na ni kabely nepřipojuj</strong> (poškodíš přístroje)!<br>
             • <strong>Zdroj jiné auto:</strong> Odstraň kryt pólu <code>+</code> → kontaktní bod <code>+</code> → Červený kabel (<code>+</code>) → Černý kabel (<code>-</code>).<br>
             • <strong>Zdroj moje auto:</strong> Vezmi kabel → odstraň kryt pólu <code>+</code> na obou vozech → propoj kontakty <code>+</code>.
-          </div>
-
-          <div class="warn-box">
-            <strong>🛞 Defekt kola & Servisní mód měchů:</strong><br>
-            • <strong>Uložení heveru:</strong> Před vyjmutím heveru si jeho uložení <strong>VYFOŤ</strong> (jinak nebude sedět plastový kryt; máš-li pacienta, přivolej jinou RZP).<br>
-            • <strong>Postup výměny:</strong> Poloha <strong>P</strong> + ruční brzda → klíček v zapalování → zvedni měchy nahoru → stiskni <strong>SERVIS</strong> → vyndej rezervu a vyměň kolo → po výměně stiskni <strong>SERVIS</strong> → stiskni <strong>MOZEK 2</strong>.
           </div>
 
           <div class="alert-box">
@@ -407,11 +509,14 @@
         </div>
       </div>
 
-      <!-- NOSÍTKA STRYKER -->
+      <!-- NOSÍTKA STRYKER + QR KÓDY -->
       <div id="cheat-stryker" class="cheat-panel">
         <div class="card">
-          <h2>🛏️ Nosítka Stryker & Powerload – Videa</h2>
-          <p style="font-size:12px;color:var(--muted);margin-top:0;">Přehled instruktážních videí ZZS ÚK (plakát s QR kódy je vylepen ve voze / na základně):</p>
+          <h2>🛏️ Nosítka Stryker & Powerload – QR videonávody</h2>
+          <p style="font-size:12px;color:var(--muted);margin-top:0;">Přehled instruktážních videí ZZS ÚK včetně QR kódů:</p>
+          <div class="photo-box">
+            <img src="stryker1.jpg" alt="Nosítka Stryker – QR kódy videonávodů" />
+          </div>
           <table>
             <thead><tr><th>Video</th><th>Téma</th><th>Délka</th></tr></thead>
             <tbody>
@@ -492,27 +597,9 @@
           </ol>
         </div>
       </div>
-
-      <!-- PŘEKOTNÝ POROD -->
-      <div id="cheat-porod" class="cheat-panel">
-        <div class="card">
-          <h2>👶 Překotný porod v terénu</h2>
-          <div class="info-box">
-            <strong>Hlavní priorita:</strong> Tepelný komfort novorozence (min. 25 °C ve voze, ihned osušit, zabalit do suchých teplých plen/alu fólie, čepička na hlavičku).
-          </div>
-          <ol style="padding-left:18px;font-size:14px;">
-            <li><strong>I. a II. doba porodní:</strong> Nechat rodičku v pohodlné poloze (polosed / levý bok), chránit hráz, hlavičku netahat – jen přidržovat a kontrolovat, zda není <strong>pupečník kolem krku</strong> (volný přetáhnout, utažený 2× zaklipovat a přestřihnout).</li>
-            <li><strong>Po vybavení plodu:</strong> Osušit, stimulovat třením zad, zkontrolovat dýchání a srdeční akci (hodnotit <strong>Apgar skóre v 1., 5. a 10. minutě</strong>).</li>
-            <li><strong>Podvaz pupečníku:</strong> Po dotepání (cca 1–3 min) naložit 2 svorky (cca 10 cm a 15 cm od bříška) a mezi nimi přestřihnout sterilními nůžkami.</li>
-            <li><strong>III. doba porodní:</strong> Placentou netahat! Po porodu placenty ji uložit do sáčku a <strong>vézt s sebou do porodnice</strong> ke kontrole celistvosti.</li>
-          </ol>
-        </div>
-      </div>
     </section>
 
-    <!-- 3. ZÁLOŽKA: KALKULAČKY -->
     <section id="tab-kalkulacky" class="tab-content">
-      <!-- GCS -->
       <div class="card">
         <h2>🧠 Glasgow Coma Scale (GCS)</h2>
         <label style="font-size:12px;font-weight:700;color:var(--muted);">Otevření očí (E)</label>
@@ -544,7 +631,6 @@
         </div>
       </div>
 
-      <!-- PEDIATRIE -->
       <div class="card">
         <h2>🧒 Pediatrie – Pomůcky & Dávky</h2>
         <label style="font-size:12px;font-weight:700;color:var(--muted);">Věk dítěte (roky) – nebo zadej přímo váhu:</label>
@@ -562,7 +648,6 @@
         </div>
       </div>
 
-      <!-- KPR DOSPĚLÍ -->
       <div class="card">
         <h2>⚡ ALS / KPR Dospělí – Rychlý přehled</h2>
         <ul style="padding-left:18px;font-size:14px;margin:0;">
@@ -574,7 +659,6 @@
       </div>
     </section>
 
-    <!-- 4. ZÁLOŽKA: STANICE & HUB -->
     <section id="tab-stanice" class="tab-content">
       <div class="cat-title">🔄 Provoz stanice & Komunikace</div>
       <a id="link-burza" href="#" target="_blank" class="hub-btn">
@@ -609,7 +693,6 @@
     </section>
   </main>
 
-  <!-- SPODNÍ NAVIGACE -->
   <nav>
     <button class="nav-item active" onclick="switchTab('kontakty', this)"><span>📞</span>Kontakty</button>
     <button class="nav-item" onclick="switchTab('tahaky', this)"><span>📋</span>Taháky</button>
@@ -617,7 +700,6 @@
     <button class="nav-item" onclick="switchTab('stanice', this)"><span>⚙️</span>Stanice</button>
   </nav>
 
-  <!-- Skript pro PIN (funguje nezávisle na data.js) -->
   <script>
     let enteredPin = "";
     function getCorrectPin() {
@@ -663,7 +745,6 @@
 
   <script src="data.js"></script>
   <script>
-    // --- NAVIGACE ZÁLOŽEK ---
     function switchTab(tabId, btn) {
       document.querySelectorAll(".tab-content").forEach(el => el.classList.remove("active"));
       document.querySelectorAll(".nav-item").forEach(el => el.classList.remove("active"));
@@ -679,7 +760,6 @@
       btn.classList.add("active");
     }
 
-    // --- VYKRESLENÍ KONTAKTŮ ---
     function formatPhoneLink(num) {
       if (!num || num === "DOPLNIT") return null;
       return "tel:" + num.replace(/\s+/g, "");
@@ -741,7 +821,20 @@
       });
     }
 
-    // --- VYKRESLENÍ IČP, BRAN A ODKAZŮ ---
+    function renderIcpTables() {
+      if (typeof ZZS_DATA === "undefined") return;
+      const q = document.getElementById("icp-search").value.toLowerCase().trim();
+      const sekBody = document.getElementById("icp-sek-body");
+      sekBody.innerHTML = "";
+      ZZS_DATA.icpSekundary.filter(item =>
+        item.oddeleni.toLowerCase().includes(q) ||
+        item.nemocnice.toLowerCase().includes(q) ||
+        item.icp.replace(/\s+/g, "").includes(q.replace(/\s+/g, ""))
+      ).forEach(item => {
+        sekBody.innerHTML += `<tr><td><strong>${item.oddeleni}</strong><br><small style="color:var(--muted);">${item.nemocnice}</small></td><td><span class="code-badge">${item.icp}</span></td></tr>`;
+      });
+    }
+
     function initDataViews() {
       const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
       document.getElementById("link-accura").href = isIOS
@@ -756,8 +849,10 @@
 
       if (typeof ZZS_DATA === "undefined") return;
 
+      renderIcpTables();
+
       const icpBody = document.getElementById("icp-table-body");
-      ZZS_DATA.icpPracovist.forEach(item => {
+      ZZS_DATA.icpStanic.forEach(item => {
         icpBody.innerHTML += `<tr><td><strong>${item.pracoviste}</strong></td><td><span class="code-badge">${item.icp}</span></td></tr>`;
       });
 
@@ -784,7 +879,6 @@
       }
     }
 
-    // --- KALKULAČKA GCS ---
     function calcGCS() {
       const e = parseInt(document.getElementById("gcs-e").value);
       const v = parseInt(document.getElementById("gcs-v").value);
@@ -797,7 +891,6 @@
       document.getElementById("gcs-result").textContent = `GCS = ${sum} (E${e} V${v} M${m}) – ${stav}`;
     }
 
-    // --- PEDIATRICKÁ KALKULAČKA ---
     function calcPedFromAge() {
       const age = parseFloat(document.getElementById("ped-age").value);
       if (isNaN(age) || age < 0) return;
@@ -828,7 +921,6 @@
       `;
     }
 
-    // --- OFFLINE INDIKÁTOR & SERVICE WORKER ---
     function updateOnlineStatus() {
       const pill = document.getElementById("net-status");
       if (navigator.onLine) {
