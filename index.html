@@ -617,7 +617,7 @@
     <button class="nav-item" onclick="switchTab('stanice', this)"><span>⚙️</span>Stanice</button>
   </nav>
 
-  <!-- Nejprve skript pro PIN, aby klávesnice fungovala vždy nezávisle na data.js -->
+  <!-- Skript pro PIN (funguje nezávisle na data.js) -->
   <script>
     let enteredPin = "";
     function getCorrectPin() {
@@ -688,7 +688,7 @@
     function renderContacts() {
       const container = document.getElementById("contacts-container");
       if (typeof ZZS_DATA === "undefined") {
-        container.innerHTML = '<div class="alert-box">⚠️ Soubor data.js se nepodařilo načíst (zkontroluj uvozovky a čárky v data.js na GitHubu).</div>';
+        container.innerHTML = '<div class="alert-box">⚠️ Soubor data.js se nepodařilo načíst (zkontroluj obsah data.js na GitHubu).</div>';
         return;
       }
       const q = document.getElementById("contact-search").value.toLowerCase().trim();
