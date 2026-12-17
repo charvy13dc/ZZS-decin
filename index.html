@@ -145,18 +145,61 @@
       font-size: 22px; flex-shrink: 0;
     }
 
-    .sub-pills {
-      display: flex; gap: 8px; overflow-x: auto;
-      padding-bottom: 8px; margin-bottom: 10px;
-      scrollbar-width: none;
+    /* MŘÍŽKA DLAŽDIC V SEKCI TAHÁKY */
+    .cheat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
     }
-    .sub-pills::-webkit-scrollbar { display: none; }
-    .pill {
-      padding: 8px 14px; border-radius: 999px;
-      border: 1px solid var(--border); background: var(--surface);
-      font-size: 13px; font-weight: 700; white-space: nowrap; cursor: pointer;
+    .cheat-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      transition: transform 0.1s;
     }
-    .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .cheat-tile:active {
+      background: #f8fafc;
+      transform: scale(0.98);
+    }
+    .cheat-tile-icon {
+      font-size: 26px;
+      line-height: 1;
+    }
+    .cheat-tile-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .cheat-tile-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.3;
+    }
+    .back-btn {
+      width: 100%;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--primary);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .back-btn:active { opacity: 0.9; }
     .cheat-panel { display: none; }
     .cheat-panel.active { display: block; }
 
@@ -269,21 +312,76 @@
     </section>
 
     <section id="tab-tahaky" class="tab-content">
-      <div class="sub-pills">
-        <button class="pill active" onclick="openCheat('icp', this)">🏥 IČP sekundáry</button>
-        <button class="pill" onclick="openCheat('brany', this)">🔑 Kódy bran</button>
-        <button class="pill" onclick="openCheat('dok', this)">📝 Dok. RV+RZP & ZOV</button>
-        <button class="pill" onclick="openCheat('redeni', this)">💉 Ředění léků</button>
-        <button class="pill" onclick="openCheat('porod', this)">👶 Novorozenec & Porod</button>
-        <button class="pill" onclick="openCheat('cizinci', this)">🌍 Cizinci & Azyl</button>
-        <button class="pill" onclick="openCheat('crafter', this)">🚐 Crafter</button>
-        <button class="pill" onclick="openCheat('stryker', this)">🛏️ Stryker QR</button>
-        <button class="pill" onclick="openCheat('vysilacka', this)">📻 Vysílačka</button>
-        <button class="pill" onclick="openCheat('umrti', this)">📄 Úmrtí / LPZ</button>
+      <!-- PŘEHLEDNÁ MŘÍŽKA DLAŽDIC TAHÁKŮ -->
+      <div id="cheat-menu" class="cheat-grid">
+        <button type="button" class="cheat-tile" onclick="openCheat('icp')">
+          <span class="cheat-tile-icon">🏥</span>
+          <span class="cheat-tile-title">IČP sekundáry</span>
+          <span class="cheat-tile-sub">Cílová oddělení MN Ústí, Praha a stanice</span>
+        </button>
+
+        <button type="button" class="cheat-tile" onclick="openCheat('redeni')">
+          <span class="cheat-tile-icon">💉</span>
+          <span class="cheat-tile-title">Ředění léků</span>
+          <span class="cheat-tile-sub">Noradrenalin, Adrenalin, Glukóza, Ketamin</span>
+        </button>
+
+        <button type="button" class="cheat-tile" onclick="openCheat('porod')">
+          <span class="cheat-tile-icon">👶</span>
+          <span class="cheat-tile-title">Novorozenec & Porod</span>
+          <span class="cheat-tile-sub">Pupečník, tepová frekvence, KPR 3:1</span>
+        </button>
+
+        <button type="button" class="cheat-tile" onclick="openCheat('dok')">
+          <span class="cheat-tile-icon">📝</span>
+          <span class="cheat-tile-title">Dok. RV+RZP & ZOV</span>
+          <span class="cheat-tile-sub">Přeposílání ZOV a kopírování polí</span>
+        </button>
+
+        <button type="button" class="cheat-tile" onclick="openCheat('umrti')">
+          <span class="cheat-tile-icon">📄</span>
+          <span class="cheat-tile-title">Úmrtí / LPZ</span>
+          <span class="cheat-tile-sub">Checklist úmrtí v terénu, Koroner, PČR</span>
+        </button>
+
+        <button type="button" class="cheat-tile" onclick="openCheat('cizinci')">
+          <span class="cheat-tile-icon">🌍</span>
+          <span class="cheat-tile-title">Cizinci & Azyl</span>
+          <span class="cheat-tile-sub">EHIC, PVZP (333), komerční (900), vězni</span>
+        </button>
+
+        <button type="button" class="cheat-tile" onclick="openCheat('crafter')">
+          <span class="cheat-tile-icon">🚐</span>
+          <span class="cheat-tile-title">Crafter & Hever</span>
+          <span class="cheat-tile-sub">Foto uložení heveru, kabely, měchy</span>
+        </button>
+
+        <button type="button" class="cheat-tile" onclick="openCheat('stryker')">
+          <span class="cheat-tile-icon">🛏️</span>
+          <span class="cheat-tile-title">Stryker QR videa</span>
+          <span class="cheat-tile-sub">QR kódy k videonávodům nosítek</span>
+        </button>
+
+        <button type="button" class="cheat-tile" onclick="openCheat('brany')">
+          <span class="cheat-tile-icon">🔑</span>
+          <span class="cheat-tile-title">Kódy bran</span>
+          <span class="cheat-tile-sub">DPS Kamenická, DPS Křešice</span>
+        </button>
+
+        <button type="button" class="cheat-tile" onclick="openCheat('vysilacka')">
+          <span class="cheat-tile-icon">📻</span>
+          <span class="cheat-tile-title">Vysílačka</span>
+          <span class="cheat-tile-sub">Motorola DP3661e, kanály a nabíjení</span>
+        </button>
       </div>
 
+      <!-- TLAČÍTKO ZPĚT (ZOBRAZÍ SE PO OTEVŘENÍ TAHÁKU) -->
+      <button type="button" id="cheat-back-btn" class="back-btn" style="display:none;" onclick="closeCheat()">
+        ← Zpět na přehled taháků
+      </button>
+
       <!-- IČP SEKUNDÁRY + STANICE -->
-      <div id="cheat-icp" class="cheat-panel active">
+      <div id="cheat-icp" class="cheat-panel">
         <div class="card">
           <h2>🏥 IČP pro sekundární transporty – Cílová pracoviště</h2>
           <input type="search" id="icp-search" class="search-box" placeholder="🔍 Hledat oddělení / nemocnici (např. KARS, JIP, ERCP...)" oninput="renderIcpTables()" />
@@ -706,7 +804,7 @@
       return (typeof ZZS_DATA !== "undefined" && ZZS_DATA && ZZS_DATA.pin) ? String(ZZS_DATA.pin) : "2027";
     }
 
-    if (sessionStorage.getItem("zzs_unlocked") === "1") {
+    if (localStorage.getItem("zzs_unlocked") === "1") {
       document.getElementById("pin-screen").style.display = "none";
     }
 
@@ -722,7 +820,7 @@
       document.getElementById("pin-error").textContent = "";
       if (enteredPin.length === 4) {
         if (enteredPin === getCorrectPin()) {
-          sessionStorage.setItem("zzs_unlocked", "1");
+          localStorage.setItem("zzs_unlocked", "1");
           document.getElementById("pin-screen").style.display = "none";
           enteredPin = "";
           updatePinDots();
@@ -736,7 +834,7 @@
     function clearPin() { enteredPin = ""; updatePinDots(); }
     function backspacePin() { enteredPin = enteredPin.slice(0, -1); updatePinDots(); }
     function lockApp() {
-      sessionStorage.removeItem("zzs_unlocked");
+      localStorage.removeItem("zzs_unlocked");
       enteredPin = "";
       updatePinDots();
       document.getElementById("pin-screen").style.display = "flex";
@@ -750,14 +848,25 @@
       document.querySelectorAll(".nav-item").forEach(el => el.classList.remove("active"));
       document.getElementById("tab-" + tabId).classList.add("active");
       btn.classList.add("active");
+      if (tabId === "tahaky") {
+        closeCheat();
+      }
       window.scrollTo(0, 0);
     }
 
-    function openCheat(id, btn) {
+    function openCheat(id) {
+      document.getElementById("cheat-menu").style.display = "none";
+      document.getElementById("cheat-back-btn").style.display = "flex";
       document.querySelectorAll(".cheat-panel").forEach(el => el.classList.remove("active"));
-      document.querySelectorAll(".pill").forEach(el => el.classList.remove("active"));
       document.getElementById("cheat-" + id).classList.add("active");
-      btn.classList.add("active");
+      window.scrollTo(0, 0);
+    }
+
+    function closeCheat() {
+      document.querySelectorAll(".cheat-panel").forEach(el => el.classList.remove("active"));
+      document.getElementById("cheat-back-btn").style.display = "none";
+      document.getElementById("cheat-menu").style.display = "grid";
+      window.scrollTo(0, 0);
     }
 
     function formatPhoneLink(num) {
