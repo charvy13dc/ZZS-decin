@@ -161,6 +161,58 @@
     .vyjezd-panel { display: none; }
     .vyjezd-panel.active { display: block; }
 
+    /* RESPIRATE – KLIKACÍ MĚŘIČ DECHU */
+    .resp-display {
+      text-align: center;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .resp-bpm {
+      font-size: 38px;
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 1.1;
+    }
+    .resp-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 4px;
+      font-weight: 600;
+    }
+    .resp-tap-btn {
+      width: 100%;
+      padding: 24px 16px;
+      border-radius: 16px;
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      font-size: 18px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.25);
+      transition: transform 0.06s;
+      user-select: none;
+    }
+    .resp-tap-btn:active {
+      transform: scale(0.97);
+      background: #b91c1c;
+    }
+    .resp-reset-btn {
+      width: 100%;
+      margin-top: 8px;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     /* PEDIMETR POSUVNÍK */
     .ped-header {
       display: flex; align-items: center; justify-content: space-between;
@@ -226,8 +278,44 @@
     .cheat-panel { display: none; }
     .cheat-panel.active { display: block; }
 
+    /* KLIKACÍ PLAKÁT STRYKER QR */
+    .stryker-map-wrap {
+      position: relative;
+      margin: 10px 0;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+    }
+    .stryker-map-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .qr-hotspot {
+      position: absolute;
+      display: block;
+      border-radius: 8px;
+    }
+    .qr-hotspot:active {
+      background: rgba(220, 38, 38, 0.25);
+    }
+    .yt-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #dc2626;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--border); vertical-align: middle; }
     th { color: var(--muted); font-size: 11px; text-transform: uppercase; }
     .code-badge {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -331,7 +419,7 @@
       <div id="contacts-container"></div>
     </section>
 
-    <!-- ZÁLOŽKA 2: VÝJEZD (PEDIMETR, DECH/TEP, GCS & POPÁLENINY) -->
+    <!-- ZÁLOŽKA 2: VÝJEZD (PEDIMETR, DECH/TEP + RESPIRATE, GCS & POPÁLENINY) -->
     <section id="tab-vyjezd" class="tab-content">
       <div class="sub-pills">
         <button type="button" class="pill active" onclick="openVyjezd('pedimetr', this)">👶 Pedimetr</button>
@@ -361,10 +449,24 @@
         </p>
       </div>
 
-      <!-- DECH / TEP -->
+      <!-- DECH / TEP + KLIKACÍ RESPIRATE -->
       <div id="vyjezd-dechtep" class="vyjezd-panel">
         <div class="card">
-          <h2>🫁 Fyziologické hodnoty podle věku</h2>
+          <h2>🫁 Měřič dechové frekvence (Respirate)</h2>
+          <div class="resp-display">
+            <div class="resp-bpm" id="resp-bpm-val">– / min</div>
+            <div class="resp-sub" id="resp-bpm-info">Klepni při každém nádechu pacienta</div>
+          </div>
+          <button type="button" class="resp-tap-btn" onclick="tapBreath()">
+            🫁 KLEPNI PŘI NÁDECHU
+          </button>
+          <button type="button" class="resp-reset-btn" onclick="resetBreath()">
+            ↺ Vynulovat měření
+          </button>
+        </div>
+
+        <div class="card">
+          <h2>📊 Fyziologické hodnoty podle věku</h2>
           <table>
             <thead>
               <tr>
@@ -487,7 +589,7 @@
         <button type="button" class="cheat-tile" onclick="openCheat('stryker')">
           <span class="cheat-tile-icon">🛏️</span>
           <span class="cheat-tile-title">Stryker QR videa</span>
-          <span class="cheat-tile-sub">QR kódy k videonávodům nosítek</span>
+          <span class="cheat-tile-sub">Klikací QR kódy i seznam videí YouTube</span>
         </button>
 
         <button type="button" class="cheat-tile" onclick="openCheat('brany')">
@@ -506,7 +608,7 @@
       <button type="button" id="cheat-back-btn" class="back-btn" style="display:none;" onclick="closeCheat()">
         ← Zpět na přehled taháků
       </button>
-      <!-- IČP SEKUNDÁRY + STANICE -->
+            <!-- IČP SEKUNDÁRY + STANICE -->
       <div id="cheat-icp" class="cheat-panel">
         <div class="card">
           <h2>🏥 IČP pro sekundární transporty – Cílová pracoviště</h2>
@@ -734,27 +836,41 @@
         </div>
       </div>
 
-      <!-- NOSÍTKA STRYKER + QR KÓDY -->
+      <!-- NOSÍTKA STRYKER + KLIKACÍ QR KÓDY I SEZNAM -->
       <div id="cheat-stryker" class="cheat-panel">
         <div class="card">
           <h2>🛏️ Nosítka Stryker & Powerload – QR videonávody</h2>
-          <p style="font-size:12px;color:var(--muted);margin-top:0;">Přehled instruktážních videí ZZS ÚK včetně QR kódů:</p>
-          <div class="photo-box">
+          <p style="font-size:12px;color:var(--muted);margin-top:0;">Klepni přímo na příslušný QR kód na plakátu nebo na tlačítko <strong>Spustit</strong> v seznamu níže:</p>
+
+          <div class="stryker-map-wrap">
             <img src="stryker1.jpeg" alt="Nosítka Stryker – QR kódy videonávodů" />
+            <!-- Klikací zóny nad QR kódy řádek 1 (Video 1–5) -->
+            <a href="https://youtu.be/tiolDymvGRc" target="_blank" class="qr-hotspot" style="left:4%;top:13.5%;width:18%;height:26%;" title="Video 1 – Představení nosítek"></a>
+            <a href="https://youtu.be/tsiHnnos3dI" target="_blank" class="qr-hotspot" style="left:22.5%;top:13.5%;width:18%;height:26%;" title="Video 2 – Manuální ovládání"></a>
+            <a href="https://youtu.be/HiLl-CI1gRA?is=MxykinvLTJg306Rd" target="_blank" class="qr-hotspot" style="left:41%;top:13.5%;width:18%;height:26%;" title="Video 3 – Vykládání nosítek"></a>
+            <a href="https://youtu.be/43a_1ces1bM" target="_blank" class="qr-hotspot" style="left:59.5%;top:13.5%;width:18%;height:26%;" title="Video 4 – Nakládání nosítek"></a>
+            <a href="https://youtu.be/DIJXU8Da08k" target="_blank" class="qr-hotspot" style="left:78%;top:13.5%;width:18%;height:26%;" title="Video 5 – Výměna baterie"></a>
+            <!-- Klikací zóny nad QR kódy řádek 2 (Video 6–10) -->
+            <a href="https://youtu.be/6ZOtEtKG7iM" target="_blank" class="qr-hotspot" style="left:4%;top:41%;width:18%;height:26%;" title="Video 6 – Ovládání nosítek"></a>
+            <a href="https://youtu.be/q493LcHG1mY" target="_blank" class="qr-hotspot" style="left:22.5%;top:41%;width:18%;height:26%;" title="Video 7 – Ovládání powerloadu"></a>
+            <a href="https://youtu.be/MEXq9zOymz8" target="_blank" class="qr-hotspot" style="left:41%;top:41%;width:18%;height:26%;" title="Video 8 – Nefunkční nosítka"></a>
+            <a href="https://youtu.be/IdfmmE8kMm4" target="_blank" class="qr-hotspot" style="left:59.5%;top:41%;width:18%;height:26%;" title="Video 9 – Nefunkční powerload"></a>
+            <a href="https://youtu.be/uOo3pRAdOZ0" target="_blank" class="qr-hotspot" style="left:78%;top:41%;width:18%;height:26%;" title="Video 10 – Globální porucha"></a>
           </div>
+
           <table>
-            <thead><tr><th>Video</th><th>Téma</th><th>Délka</th></tr></thead>
+            <thead><tr><th>Video</th><th>Téma</th><th>YouTube</th></tr></thead>
             <tbody>
-              <tr><td><strong>Video 1</strong></td><td>Představení nosítek</td><td>3:50</td></tr>
-              <tr><td><strong>Video 2</strong></td><td>Manuální ovládání</td><td>1:13</td></tr>
-              <tr><td><strong>Video 3</strong></td><td>Vykládání nosítek</td><td>1:18</td></tr>
-              <tr><td><strong>Video 4</strong></td><td>Nakládání nosítek</td><td>2:21</td></tr>
-              <tr><td><strong>Video 5</strong></td><td>Výměna baterie</td><td>1:15</td></tr>
-              <tr><td><strong>Video 6</strong></td><td>Ovládání nosítek</td><td>3:41</td></tr>
-              <tr><td><strong>Video 7</strong></td><td>Ovládání powerloadu</td><td>7:06</td></tr>
-              <tr><td><strong>Video 8</strong></td><td>Nefunkční nosítka</td><td>4:29</td></tr>
-              <tr><td><strong>Video 9</strong></td><td>Nefunkční powerload</td><td>6:16</td></tr>
-              <tr><td><strong>Video 10</strong></td><td>Globální porucha</td><td>4:27</td></tr>
+              <tr><td><strong>Video 1</strong><br><small style="color:var(--muted);">3:50</small></td><td>Představení nosítek</td><td><a href="https://youtu.be/tiolDymvGRc" target="_blank" class="yt-btn">▶ Spustit</a></td></tr>
+              <tr><td><strong>Video 2</strong><br><small style="color:var(--muted);">1:13</small></td><td>Manuální ovládání</td><td><a href="https://youtu.be/tsiHnnos3dI" target="_blank" class="yt-btn">▶ Spustit</a></td></tr>
+              <tr><td><strong>Video 3</strong><br><small style="color:var(--muted);">1:18</small></td><td>Vykládání nosítek</td><td><a href="https://youtu.be/HiLl-CI1gRA?is=MxykinvLTJg306Rd" target="_blank" class="yt-btn">▶ Spustit</a></td></tr>
+              <tr><td><strong>Video 4</strong><br><small style="color:var(--muted);">2:21</small></td><td>Nakládání nosítek</td><td><a href="https://youtu.be/43a_1ces1bM" target="_blank" class="yt-btn">▶ Spustit</a></td></tr>
+              <tr><td><strong>Video 5</strong><br><small style="color:var(--muted);">1:15</small></td><td>Výměna baterie</td><td><a href="https://youtu.be/DIJXU8Da08k" target="_blank" class="yt-btn">▶ Spustit</a></td></tr>
+              <tr><td><strong>Video 6</strong><br><small style="color:var(--muted);">3:41</small></td><td>Ovládání nosítek</td><td><a href="https://youtu.be/6ZOtEtKG7iM" target="_blank" class="yt-btn">▶ Spustit</a></td></tr>
+              <tr><td><strong>Video 7</strong><br><small style="color:var(--muted);">7:06</small></td><td>Ovládání powerloadu</td><td><a href="https://youtu.be/q493LcHG1mY" target="_blank" class="yt-btn">▶ Spustit</a></td></tr>
+              <tr><td><strong>Video 8</strong><br><small style="color:var(--muted);">4:29</small></td><td>Nefunkční nosítka</td><td><a href="https://youtu.be/MEXq9zOymz8" target="_blank" class="yt-btn">▶ Spustit</a></td></tr>
+              <tr><td><strong>Video 9</strong><br><small style="color:var(--muted);">6:16</small></td><td>Nefunkční powerload</td><td><a href="https://youtu.be/IdfmmE8kMm4" target="_blank" class="yt-btn">▶ Spustit</a></td></tr>
+              <tr><td><strong>Video 10</strong><br><small style="color:var(--muted);">4:27</small></td><td>Globální porucha</td><td><a href="https://youtu.be/uOo3pRAdOZ0" target="_blank" class="yt-btn">▶ Spustit</a></td></tr>
             </tbody>
           </table>
         </div>
@@ -927,6 +1043,37 @@
       document.querySelectorAll("#tab-vyjezd .pill").forEach(el => el.classList.remove("active"));
       document.getElementById("vyjezd-" + id).classList.add("active");
       btn.classList.add("active");
+    }
+
+    /* RESPIRATE – MĚŘIČ DECHU */
+    let breathTimes = [];
+    function tapBreath() {
+      const now = Date.now();
+      if (breathTimes.length > 0 && now - breathTimes[breathTimes.length - 1] > 15000) {
+        breathTimes = [];
+      }
+      breathTimes.push(now);
+      if (breathTimes.length > 8) {
+        breathTimes.shift();
+      }
+      if (breathTimes.length === 1) {
+        document.getElementById("resp-bpm-val").textContent = "1. nádech…";
+        document.getElementById("resp-bpm-info").textContent = "Klepni při dalším nádechu";
+        return;
+      }
+      const totalSpanMs = breathTimes[breathTimes.length - 1] - breathTimes[0];
+      const intervals = breathTimes.length - 1;
+      const avgIntervalSec = (totalSpanMs / intervals) / 1000;
+      const bpm = Math.round(60 / avgIntervalSec);
+
+      document.getElementById("resp-bpm-val").textContent = `${bpm} / min`;
+      document.getElementById("resp-bpm-info").textContent = `Změřeno z ${breathTimes.length} nádechů (interval ${avgIntervalSec.toFixed(1)} s)`;
+    }
+
+    function resetBreath() {
+      breathTimes = [];
+      document.getElementById("resp-bpm-val").textContent = "– / min";
+      document.getElementById("resp-bpm-info").textContent = "Klepni při každém nádechu pacienta";
     }
 
     function openCheat(id) {
