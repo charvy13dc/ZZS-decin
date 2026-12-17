@@ -145,6 +145,43 @@
       font-size: 22px; flex-shrink: 0;
     }
 
+    /* SUB-PILLS PRO SEKCI VÝJEZD */
+    .sub-pills {
+      display: flex; gap: 8px; overflow-x: auto;
+      padding-bottom: 8px; margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .sub-pills::-webkit-scrollbar { display: none; }
+    .pill {
+      padding: 8px 14px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface);
+      font-size: 13px; font-weight: 700; white-space: nowrap; cursor: pointer;
+    }
+    .pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .vyjezd-panel { display: none; }
+    .vyjezd-panel.active { display: block; }
+
+    /* PEDIMETR POSUVNÍK */
+    .ped-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .ped-age-title { font-size: 20px; font-weight: 800; color: var(--accent); }
+    .ped-weight-badge {
+      background: var(--accent-soft); color: var(--accent);
+      font-weight: 800; font-size: 16px; padding: 5px 12px;
+      border-radius: 999px;
+    }
+    input[type="range"] {
+      width: 100%; accent-color: var(--accent);
+      height: 6px; margin: 8px 0 4px; cursor: pointer;
+    }
+    .slider-labels {
+      display: flex; justify-content: space-between;
+      font-size: 11px; color: var(--muted); font-weight: 600;
+      margin-bottom: 14px;
+    }
+
     /* MŘÍŽKA DLAŽDIC V SEKCI TAHÁKY */
     .cheat-grid {
       display: grid;
@@ -165,24 +202,10 @@
       box-shadow: 0 1px 3px rgba(0,0,0,0.04);
       transition: transform 0.1s;
     }
-    .cheat-tile:active {
-      background: #f8fafc;
-      transform: scale(0.98);
-    }
-    .cheat-tile-icon {
-      font-size: 26px;
-      line-height: 1;
-    }
-    .cheat-tile-title {
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--primary);
-    }
-    .cheat-tile-sub {
-      font-size: 11.5px;
-      color: var(--muted);
-      line-height: 1.3;
-    }
+    .cheat-tile:active { background: #f8fafc; transform: scale(0.98); }
+    .cheat-tile-icon { font-size: 26px; line-height: 1; }
+    .cheat-tile-title { font-size: 14px; font-weight: 800; color: var(--primary); }
+    .cheat-tile-sub { font-size: 11.5px; color: var(--muted); line-height: 1.3; }
     .back-btn {
       width: 100%;
       padding: 12px 14px;
@@ -220,11 +243,7 @@
       border: 1px solid var(--border);
       background: #f8fafc;
     }
-    .photo-box img {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
+    .photo-box img { width: 100%; height: auto; display: block; }
 
     .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
     .res-box {
@@ -232,7 +251,7 @@
       border-radius: 10px; padding: 10px;
     }
     .res-box small { display: block; color: var(--muted); font-size: 11px; font-weight: 700; }
-    .res-box strong { font-size: 16px; color: var(--primary); }
+    .res-box strong { font-size: 15px; color: var(--primary); }
     select, input[type="number"] {
       width: 100%; padding: 10px; border-radius: 10px;
       border: 1px solid var(--border); font-size: 15px; background: #fff;
@@ -306,13 +325,122 @@
   </header>
 
   <main>
+    <!-- ZÁLOŽKA 1: KONTAKTY -->
     <section id="tab-kontakty" class="tab-content active">
       <input type="search" id="contact-search" class="search-box" placeholder="🔍 Hledat oddělení, RZP, lékaře, pohřebku..." oninput="renderContacts()" />
       <div id="contacts-container"></div>
     </section>
 
+    <!-- ZÁLOŽKA 2: VÝJEZD (PEDIMETR, DECH/TEP, GCS & POPÁLENINY) -->
+    <section id="tab-vyjezd" class="tab-content">
+      <div class="sub-pills">
+        <button type="button" class="pill active" onclick="openVyjezd('pedimetr', this)">👶 Pedimetr</button>
+        <button type="button" class="pill" onclick="openVyjezd('dechtep', this)">🫁 Dech / Tep</button>
+        <button type="button" class="pill" onclick="openVyjezd('gcspop', this)">📊 GCS & Popáleniny</button>
+      </div>
+
+      <!-- PEDIMETR -->
+      <div id="vyjezd-pedimetr" class="vyjezd-panel active">
+        <div class="card">
+          <div class="ped-header">
+            <div class="ped-age-title" id="ped-slider-age-label">Věk: 4 roky</div>
+            <div class="ped-weight-badge" id="ped-slider-weight-label">~ 16 kg</div>
+          </div>
+          <input type="range" id="ped-slider" min="0" max="14" step="1" value="4" oninput="updatePedimetr()" />
+          <div class="slider-labels">
+            <span>Novorozenec (0)</span>
+            <span>1 rok</span>
+            <span>5 let</span>
+            <span>10 let</span>
+            <span>14 let</span>
+          </div>
+          <div class="calc-grid" id="pedimetr-grid"></div>
+        </div>
+        <p style="font-size:11.5px;color:var(--muted);text-align:center;margin:6px 0;">
+          Informativní pomůcka – dávkování vždy ověř dle platných standardů ZZS ÚK.
+        </p>
+      </div>
+
+      <!-- DECH / TEP -->
+      <div id="vyjezd-dechtep" class="vyjezd-panel">
+        <div class="card">
+          <h2>🫁 Fyziologické hodnoty podle věku</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Věk</th>
+                <th>Dech / min</th>
+                <th>Tep / min</th>
+                <th>TK syst.</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Novorozenec</strong></td><td>30–60</td><td>100–160</td><td>60–80</td></tr>
+              <tr><td><strong>Kojenec (do 1 r.)</strong></td><td>30–40</td><td>110–160</td><td>70–90</td></tr>
+              <tr><td><strong>Batole (1–3 r.)</strong></td><td>24–30</td><td>90–140</td><td>80–100</td></tr>
+              <tr><td><strong>Předškolní (3–6 r.)</strong></td><td>20–26</td><td>80–120</td><td>85–105</td></tr>
+              <tr><td><strong>Školní (6–12 r.)</strong></td><td>16–22</td><td>70–110</td><td>90–115</td></tr>
+              <tr><td><strong>Dospívající / Dospělý</strong></td><td>12–20</td><td>60–100</td><td>100–130</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- GCS & POPÁLENINY -->
+      <div id="vyjezd-gcspop" class="vyjezd-panel">
+        <div class="card">
+          <h2>🧠 Glasgow Coma Scale (GCS)</h2>
+          <label style="font-size:12px;font-weight:700;color:var(--muted);">Otevření očí (E)</label>
+          <select id="gcs-e" onchange="calcGCS()">
+            <option value="4">4 – Spontánní</option>
+            <option value="3">3 – Na oslovení</option>
+            <option value="2">2 – Na bolest</option>
+            <option value="1">1 – Žádné</option>
+          </select>
+          <label style="font-size:12px;font-weight:700;color:var(--muted);">Slovní odpověď (V)</label>
+          <select id="gcs-v" onchange="calcGCS()">
+            <option value="5">5 – Orientovaná</option>
+            <option value="4">4 – Zmatená</option>
+            <option value="3">3 – Neadekvátní slova</option>
+            <option value="2">2 – Nesrozumitelné zvuky</option>
+            <option value="1">1 – Žádná</option>
+          </select>
+          <label style="font-size:12px;font-weight:700;color:var(--muted);">Motorická odpověď (M)</label>
+          <select id="gcs-m" onchange="calcGCS()">
+            <option value="6">6 – Na výzvu</option>
+            <option value="5">5 – Cílená na bolest</option>
+            <option value="4">4 – Úniková na bolest</option>
+            <option value="3">3 – Dekortikační flexe</option>
+            <option value="2">2 – Decerebrační extenze</option>
+            <option value="1">1 – Žádná</option>
+          </select>
+          <div id="gcs-result" class="alert-box" style="font-weight:800;font-size:15px;text-align:center;">
+            GCS = 15 (E4 V5 M6) – Bez poruchy vědomí
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>🔥 Rozsah popálenin (Pravidlo devíti)</h2>
+          <table>
+            <thead><tr><th>Část těla</th><th>Dospělý</th><th>Kojenec / Dítě</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Hlava a krk</strong></td><td>9 %</td><td>18 % (9 % každá strana)</td></tr>
+              <tr><td><strong>Horní končetina (1×)</strong></td><td>9 %</td><td>9 %</td></tr>
+              <tr><td><strong>Trup zpředu</strong></td><td>18 %</td><td>18 %</td></tr>
+              <tr><td><strong>Trup zezadu</strong></td><td>18 %</td><td>18 %</td></tr>
+              <tr><td><strong>Dolní končetina (1×)</strong></td><td>18 %</td><td>14 %</td></tr>
+              <tr><td><strong>Genitál / Dlaň pacienta</strong></td><td>1 %</td><td>1 %</td></tr>
+            </tbody>
+          </table>
+          <div class="info-box" style="margin-bottom:0;">
+            <strong>Orientační náhrada tekutin (Parkland):</strong> 2–4 ml krystaloidů × váha (kg) × % TBSA za 24 hod (polovina v prvních 8 hod).
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ZÁLOŽKA 3: TAHÁKY (DLAŽDICE) -->
     <section id="tab-tahaky" class="tab-content">
-      <!-- PŘEHLEDNÁ MŘÍŽKA DLAŽDIC TAHÁKŮ -->
       <div id="cheat-menu" class="cheat-grid">
         <button type="button" class="cheat-tile" onclick="openCheat('icp')">
           <span class="cheat-tile-icon">🏥</span>
@@ -375,11 +503,9 @@
         </button>
       </div>
 
-      <!-- TLAČÍTKO ZPĚT (ZOBRAZÍ SE PO OTEVŘENÍ TAHÁKU) -->
       <button type="button" id="cheat-back-btn" class="back-btn" style="display:none;" onclick="closeCheat()">
         ← Zpět na přehled taháků
       </button>
-
       <!-- IČP SEKUNDÁRY + STANICE -->
       <div id="cheat-icp" class="cheat-panel">
         <div class="card">
@@ -533,6 +659,7 @@
           </div>
         </div>
       </div>
+
       <!-- CIZINCI, AZYLANTI A VĚZNI -->
       <div id="cheat-cizinci" class="cheat-panel">
         <div class="card">
@@ -697,66 +824,7 @@
       </div>
     </section>
 
-    <section id="tab-kalkulacky" class="tab-content">
-      <div class="card">
-        <h2>🧠 Glasgow Coma Scale (GCS)</h2>
-        <label style="font-size:12px;font-weight:700;color:var(--muted);">Otevření očí (E)</label>
-        <select id="gcs-e" onchange="calcGCS()">
-          <option value="4">4 – Spontánní</option>
-          <option value="3">3 – Na oslovení</option>
-          <option value="2">2 – Na bolest</option>
-          <option value="1">1 – Žádné</option>
-        </select>
-        <label style="font-size:12px;font-weight:700;color:var(--muted);">Slovní odpověď (V)</label>
-        <select id="gcs-v" onchange="calcGCS()">
-          <option value="5">5 – Orientovaná</option>
-          <option value="4">4 – Zmatená</option>
-          <option value="3">3 – Neadekvátní slova</option>
-          <option value="2">2 – Nesrozumitelné zvuky</option>
-          <option value="1">1 – Žádná</option>
-        </select>
-        <label style="font-size:12px;font-weight:700;color:var(--muted);">Motorická odpověď (M)</label>
-        <select id="gcs-m" onchange="calcGCS()">
-          <option value="6">6 – Na výzvu</option>
-          <option value="5">5 – Cílená na bolest</option>
-          <option value="4">4 – Úniková na bolest</option>
-          <option value="3">3 – Dekortikační flexe</option>
-          <option value="2">2 – Decerebrační extenze</option>
-          <option value="1">1 – Žádná</option>
-        </select>
-        <div id="gcs-result" class="alert-box" style="font-weight:800;font-size:16px;text-align:center;">
-          GCS = 15 (E4 V5 M6) – Bez poruchy vědomí
-        </div>
-      </div>
-
-      <div class="card">
-        <h2>🧒 Pediatrie – Pomůcky & Dávky</h2>
-        <label style="font-size:12px;font-weight:700;color:var(--muted);">Věk dítěte (roky) – nebo zadej přímo váhu:</label>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-          <input type="number" id="ped-age" placeholder="Věk (roky, např. 4)" min="0" max="15" step="0.5" oninput="calcPedFromAge()" />
-          <input type="number" id="ped-weight" placeholder="Váha (kg)" min="2" max="70" step="0.5" oninput="calcPed()" />
-        </div>
-        <div class="calc-grid" id="ped-results">
-          <div class="res-box"><small>Odhad váhy</small><strong>– kg</strong></div>
-          <div class="res-box"><small>ET kanyla (bez/s manž.)</small><strong>– mm</strong></div>
-          <div class="res-box"><small>Adrenalin KPR (1:10 000)</small><strong>– mg (ml)</strong></div>
-          <div class="res-box"><small>Defibrilace (4 J/kg)</small><strong>– J</strong></div>
-          <div class="res-box"><small>Bolus krystaloidů (10 ml/kg)</small><strong>– ml</strong></div>
-          <div class="res-box"><small>Glukóza 10% (2 ml/kg)</small><strong>– ml</strong></div>
-        </div>
-      </div>
-
-      <div class="card">
-        <h2>⚡ ALS / KPR Dospělí – Rychlý přehled</h2>
-        <ul style="padding-left:18px;font-size:14px;margin:0;">
-          <li><strong>Komprese:</strong> 100–120 / min, hloubka 5–6 cm, poměr 30:2 (po zajištění DC asynchronně 10 dechů/min).</li>
-          <li><strong>Defibrilace (VF / pVT):</strong> 150–200 J bifázicky, ihned pokračovat v KPR 2 min.</li>
-          <li><strong>Adrenalin:</strong> 1 mg i.v./i.o. každých 3–5 min (u nedefibrilovatelných rytmů ihned, u defibrilovatelných po 3. výboji).</li>
-          <li><strong>Amiodaron:</strong> 300 mg i.v./i.o. po 3. výboji, dalších 150 mg po 5. výboji.</li>
-        </ul>
-      </div>
-    </section>
-
+    <!-- ZÁLOŽKA 4: STANICE -->
     <section id="tab-stanice" class="tab-content">
       <div class="cat-title">🔄 Provoz stanice & Komunikace</div>
       <a id="link-burza" href="#" target="_blank" class="hub-btn">
@@ -793,8 +861,8 @@
 
   <nav>
     <button class="nav-item active" onclick="switchTab('kontakty', this)"><span>📞</span>Kontakty</button>
+    <button class="nav-item" onclick="switchTab('vyjezd', this)"><span>🚑</span>Výjezd</button>
     <button class="nav-item" onclick="switchTab('tahaky', this)"><span>📋</span>Taháky</button>
-    <button class="nav-item" onclick="switchTab('kalkulacky', this)"><span>🧮</span>Kalkulačky</button>
     <button class="nav-item" onclick="switchTab('stanice', this)"><span>⚙️</span>Stanice</button>
   </nav>
 
@@ -854,6 +922,13 @@
       window.scrollTo(0, 0);
     }
 
+    function openVyjezd(id, btn) {
+      document.querySelectorAll(".vyjezd-panel").forEach(el => el.classList.remove("active"));
+      document.querySelectorAll("#tab-vyjezd .pill").forEach(el => el.classList.remove("active"));
+      document.getElementById("vyjezd-" + id).classList.add("active");
+      btn.classList.add("active");
+    }
+
     function openCheat(id) {
       document.getElementById("cheat-menu").style.display = "none";
       document.getElementById("cheat-back-btn").style.display = "flex";
@@ -867,6 +942,63 @@
       document.getElementById("cheat-back-btn").style.display = "none";
       document.getElementById("cheat-menu").style.display = "grid";
       window.scrollTo(0, 0);
+    }
+
+    function updatePedimetr() {
+      const age = parseInt(document.getElementById("ped-slider").value);
+      let ageText = "";
+      let w = 0;
+
+      if (age === 0) {
+        ageText = "Věk: Novorozenec (0)";
+        w = 3.5;
+      } else if (age === 1) {
+        ageText = "Věk: 1 rok";
+        w = 10;
+      } else if (age >= 2 && age <= 4) {
+        ageText = `Věk: ${age} roky`;
+        w = (age + 4) * 2;
+      } else if (age === 5) {
+        ageText = "Věk: 5 let";
+        w = 18;
+      } else {
+        ageText = `Věk: ${age} let`;
+        w = age * 3 + 7;
+      }
+
+      document.getElementById("ped-slider-age-label").textContent = ageText;
+      document.getElementById("ped-slider-weight-label").textContent = `~ ${w} kg`;
+
+      const etCuffed = age === 0 ? "3.0" : (age / 4 + 3.5).toFixed(1);
+      const etUncuffed = age === 0 ? "3.5" : (age / 4 + 4).toFixed(1);
+      const etDepth = age === 0 ? "9.5 cm" : `${(age / 2 + 12).toFixed(1)} cm`;
+      let igel = "vel. 1.0";
+      if (w >= 5 && w <= 12) igel = "vel. 1.5";
+      else if (w > 12 && w <= 25) igel = "vel. 2.0";
+      else if (w > 25 && w <= 35) igel = "vel. 2.5";
+      else if (w > 35) igel = "vel. 3.0";
+
+      const defib = Math.round(w * 4);
+      const bolusMin = Math.round(w * 10);
+      const bolusMax = Math.round(w * 20);
+      const adrMg = (w * 0.01).toFixed(2);
+      const adrMl = (w * 0.1).toFixed(1);
+      const midMin = (w * 0.1).toFixed(1);
+      const midMax = (w * 0.2).toFixed(1);
+      const fentMin = Math.round(w * 1);
+      const fentMax = Math.round(w * 2);
+      const amio = Math.round(w * 5);
+
+      document.getElementById("pedimetr-grid").innerHTML = `
+        <div class="res-box"><small>ET kanyla (s / bez manž.)</small><strong>${etCuffed} / ${etUncuffed} mm</strong></div>
+        <div class="res-box"><small>Hloubka ET / i-gel</small><strong>${etDepth} / ${igel}</strong></div>
+        <div class="res-box"><small>Defibrilace (4 J/kg)</small><strong>${defib} J</strong></div>
+        <div class="res-box"><small>Bolus krystaloidů</small><strong>${bolusMin}–${bolusMax} ml</strong></div>
+        <div class="res-box"><small>Adrenalin KPR (1:10 000)</small><strong>${adrMg} mg (${adrMl} ml)</strong></div>
+        <div class="res-box"><small>Midazolam i.v. / i.n.</small><strong>${midMin}–${midMax} mg</strong></div>
+        <div class="res-box"><small>Fentanyl i.v. (1–2 µg/kg)</small><strong>${fentMin}–${fentMax} µg</strong></div>
+        <div class="res-box"><small>Amiodaron KPR (5 mg/kg)</small><strong>${amio} mg</strong></div>
+      `;
     }
 
     function formatPhoneLink(num) {
@@ -1000,36 +1132,6 @@
       document.getElementById("gcs-result").textContent = `GCS = ${sum} (E${e} V${v} M${m}) – ${stav}`;
     }
 
-    function calcPedFromAge() {
-      const age = parseFloat(document.getElementById("ped-age").value);
-      if (isNaN(age) || age < 0) return;
-      let w = age < 1 ? 6 : (age <= 5 ? (age + 4) * 2 : age * 3 + 7);
-      document.getElementById("ped-weight").value = w.toFixed(1);
-      calcPed(age);
-    }
-
-    function calcPed(knownAge = null) {
-      const w = parseFloat(document.getElementById("ped-weight").value);
-      if (isNaN(w) || w <= 0) return;
-      const ageEst = knownAge !== null ? knownAge : Math.max(0, (w - 8) / 2);
-      const etUncuffed = (ageEst / 4 + 4).toFixed(1);
-      const etCuffed = (ageEst / 4 + 3.5).toFixed(1);
-      const adrMg = (w * 0.01).toFixed(2);
-      const adrMl = (w * 0.1).toFixed(1);
-      const defib = Math.round(w * 4);
-      const bolus = Math.round(w * 10);
-      const gluk = Math.round(w * 2);
-
-      document.getElementById("ped-results").innerHTML = `
-        <div class="res-box"><small>Hmotnost</small><strong>${w} kg</strong></div>
-        <div class="res-box"><small>ET kanyla (bez / s manž.)</small><strong>${etUncuffed} / ${etCuffed} mm</strong></div>
-        <div class="res-box"><small>Adrenalin KPR (1:10 000)</small><strong>${adrMg} mg (${adrMl} ml)</strong></div>
-        <div class="res-box"><small>Defibrilace (4 J/kg)</small><strong>${defib} J</strong></div>
-        <div class="res-box"><small>Krystaloidy (10 ml/kg)</small><strong>${bolus} ml</strong></div>
-        <div class="res-box"><small>Glukóza 10% (2 ml/kg)</small><strong>${gluk} ml</strong></div>
-      `;
-    }
-
     function updateOnlineStatus() {
       const pill = document.getElementById("net-status");
       if (navigator.onLine) {
@@ -1047,6 +1149,7 @@
       navigator.serviceWorker.register("./sw.js").catch(() => {});
     }
 
+    updatePedimetr();
     renderContacts();
     initDataViews();
     updateOnlineStatus();
