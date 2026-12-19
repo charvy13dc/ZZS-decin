@@ -1,4 +1,4 @@
-const CACHE_NAME = "zzs-decin-v12";
+const CACHE_NAME = "zzs-decin-v14";
 const ASSETS = [
   "./",
   "./index.html",
