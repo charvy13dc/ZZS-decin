@@ -1,11 +1,12 @@
-const CACHE_NAME = "zzs-decin-v10";
+const CACHE_NAME = "zzs-decin-v12";
 const ASSETS = [
   "./",
   "./index.html",
   "./data.js",
   "./manifest.json",
   "./hever.jpeg",
-  "./stryker1.jpeg"
+  "./stryker1.jpeg",
+  "./dokumentace.jpeg"
 ];
 
 self.addEventListener("install", event => {
