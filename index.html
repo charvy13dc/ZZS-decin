@@ -408,7 +408,7 @@
   <header>
     <div class="brand">
       <span class="badge-zzs">ZZS ÚK</span>
-      <h1>Stanice Děčín</h1>
+      <h1>Stanice Děčín <small style="font-weight:400;opacity:0.65;font-size:12px;">v17</small></h1>
     </div>
     <div id="net-status" class="status-pill">● ONLINE</div>
   </header>
@@ -1248,7 +1248,7 @@
 
       <div class="cat-title">🔒 Zabezpečení</div>
       <div class="card">
-        <p style="font-size:13px;color:var(--muted);margin-top:0;">Aplikace je uložena v paměti telefonu a funguje 100 % i bez mobilního signálu v terénu.</p>
+        <p style="font-size:13px;color:var(--muted);margin-top:0;">Aplikace je uložena v paměti telefonu a funguje 100 % i bez mobilního signálu v terénu (Verze v17).</p>
         <button onclick="lockApp()" style="width:100%;padding:12px;border-radius:10px;border:none;background:var(--primary);color:#fff;font-weight:700;font-size:14px;cursor:pointer;">
           🔒 Uzamknout aplikaci (vyžadovat PIN)
         </button>
@@ -1377,39 +1377,32 @@
       const w = parseInt(document.getElementById("adult-slider").value);
       document.getElementById("adult-weight-label").textContent = `${w} kg`;
 
-      // Noradrenalin 0,05 - 0,5 ug/kg/min -> ug/min a ml/h při 4 mg / 50 ml (80 ug/ml)
       const norMinUg = (w * 0.05).toFixed(1);
       const norMaxUg = (w * 0.5).toFixed(1);
       const norMinMlH = ((w * 0.05 * 60) / 80).toFixed(1);
       const norMaxMlH = ((w * 0.5 * 60) / 80).toFixed(1);
 
-      // Sufentanil 0,1 - 0,3 ug/kg (amp 5 ug/ml)
       const sufMinUg = Math.round(w * 0.1);
       const sufMaxUg = Math.round(w * 0.3);
       const sufMinMl = ((w * 0.1) / 5).toFixed(1);
       const sufMaxMl = ((w * 0.3) / 5).toFixed(1);
 
-      // Ketamin analgezie 0,25 - 0,5 mg/kg
       const ketAnMin = Math.round(w * 0.25);
       const ketAnMax = Math.round(w * 0.5);
 
-      // Ketamin úvod 1 - 2 mg/kg
       const ketIndMin = Math.round(w * 1);
       const ketIndMax = Math.round(w * 2);
 
-      // Propofol úvod 1,5 - 2,5 mg/kg (1% = 10 mg/ml)
       const propMin = Math.round(w * 1.5);
       const propMax = Math.round(w * 2.5);
       const propMinMl = (propMin / 10).toFixed(0);
       const propMaxMl = (propMax / 10).toFixed(0);
 
-      // Paracetamol (pod 50 kg = 15 mg/kg, jinak 1000 mg)
       const paraText = w < 50
         ? `${Math.round(w * 15)} mg (${(w * 1.5).toFixed(0)} ml)`
         : `1 000 mg (100 ml)`;
       const paraNote = w < 50 ? "Redukce 15 mg/kg (< 50 kg)" : "Standardní 1 g i.v. infuze";
 
-      // Krystaloidy bolus 5 - 10 ml/kg
       const bolMin = Math.round(w * 5);
       const bolMax = Math.round(w * 10);
 
@@ -1657,7 +1650,9 @@
     window.addEventListener("offline", updateOnlineStatus);
 
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js").catch(() => {});
+      navigator.serviceWorker.register("./sw.js").then(reg => {
+        reg.update();
+      }).catch(() => {});
     }
 
     updateAdultDrugs();
@@ -1668,4 +1663,3 @@
   </script>
 </body>
 </html>
-      
