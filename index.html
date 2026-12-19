@@ -213,7 +213,7 @@
       cursor: pointer;
     }
 
-    /* PEDIMETR POSUVNÍK */
+    /* PEDIMETR & ADULT POSUVNÍK */
     .ped-header {
       display: flex; align-items: center; justify-content: space-between;
       margin-bottom: 10px;
@@ -340,6 +340,7 @@
     }
     .res-box small { display: block; color: var(--muted); font-size: 11px; font-weight: 700; }
     .res-box strong { font-size: 15px; color: var(--primary); }
+    .res-box span.sub-note { display: block; font-size: 11px; color: var(--muted); margin-top: 3px; line-height: 1.25; }
     select, input[type="number"] {
       width: 100%; padding: 10px; border-radius: 10px;
       border: 1px solid var(--border); font-size: 15px; background: #fff;
@@ -544,6 +545,12 @@
     <!-- ZÁLOŽKA 3: TAHÁKY (DLAŽDICE) -->
     <section id="tab-tahaky" class="tab-content">
       <div id="cheat-menu" class="cheat-grid">
+        <button type="button" class="cheat-tile" onclick="openCheat('leky-dosp')">
+          <span class="cheat-tile-icon">💊</span>
+          <span class="cheat-tile-title">Dávkování léků (Dospělí)</span>
+          <span class="cheat-tile-sub">Posuvník váhy 40–150 kg + přehled léků v PNP</span>
+        </button>
+
         <button type="button" class="cheat-tile" onclick="openCheat('ekg')">
           <span class="cheat-tile-icon">❤️</span>
           <span class="cheat-tile-title">EKG – AIM & Bloky</span>
@@ -626,7 +633,132 @@
       <button type="button" id="cheat-back-btn" class="back-btn" style="display:none;" onclick="closeCheat()">
         ← Zpět na přehled taháků
       </button>
-            <!-- EKG – AIM, LOKALIZACE, SGARBOSSA, BLOKÁDY -->
+            <!-- NOVÝ TAHÁK: DÁVKOVÁNÍ LÉKŮ PRO DOSPĚLÉ (S POSUVNÍKEM HMOTNOSTI) -->
+      <div id="cheat-leky-dosp" class="cheat-panel">
+        <div class="card">
+          <div class="ped-header">
+            <div class="ped-age-title">💊 Dávkování (Dospělí)</div>
+            <div class="ped-weight-badge" id="adult-weight-label">80 kg</div>
+          </div>
+          <input type="range" id="adult-slider" min="40" max="150" step="5" value="80" oninput="updateAdultDrugs()" />
+          <div class="slider-labels">
+            <span>40 kg</span>
+            <span>65 kg</span>
+            <span>90 kg</span>
+            <span>120 kg</span>
+            <span>150 kg</span>
+          </div>
+          <div class="calc-grid" id="adult-drugs-grid"></div>
+        </div>
+
+        <div class="card">
+          <h2>1. Kardiovaskulární a resuscitační léky</h2>
+          <table>
+            <thead><tr><th>Léčivo</th><th>Dávkování (Dospělí)</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>Adrenalin</strong></td>
+                <td>• <strong>KPR:</strong> <strong>1 mg i.v./i.o.</strong> á 3–5 min + proplach FR<br>• <strong>Anafylaxe:</strong> <strong>0,5 mg i.m.</strong> (lze opakovat po 5 min)</td>
+              </tr>
+              <tr>
+                <td><strong>Noradrenalin</strong></td>
+                <td>Kontinuální infuze (lineární dávkovač) dle TK/MAP: <strong>0,05–0,5+ µg/kg/min</strong> (přepočet ml/h nahoře). Pozor na extravazaci!</td>
+              </tr>
+              <tr>
+                <td><strong>Betaloc</strong><br><small style="color:var(--muted);">metoprolol</small></td>
+                <td><strong>5 mg i.v. pomalu</strong>, lze opakovat dle TK/TF (max. 15 mg).<br><small style="color:var(--accent);">KI: kardiogenní šok, AVB II.–III. st., dekomp. srdeční selhání.</small></td>
+              </tr>
+              <tr>
+                <td><strong>Cordarone</strong><br><small style="color:var(--muted);">amiodaron</small></td>
+                <td>• <strong>KPR (refraktérní VF/pVT):</strong> <strong>300 mg i.v.</strong> bolus (příp. dalších <strong>150 mg</strong>)<br>• <strong>Arytmie s pulzem:</strong> <strong>150 mg</strong> v 5 % glukóze (infuze)</td>
+              </tr>
+              <tr>
+                <td><strong>Kardegic</strong><br><small style="color:var(--muted);">ASA i.v.</small></td>
+                <td><strong>AKS:</strong> <strong>250–500 mg i.v.</strong> (pozor na aktivní krvácení a alergii na salicyláty).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <h2>2. Analgezie, sedace, anestezie a antiemetika</h2>
+          <table>
+            <thead><tr><th>Léčivo</th><th>Dávkování & Poznámka</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>Paracetamol</strong></td>
+                <td><strong>1 g (1 000 mg) i.v.</strong> infuze (15 min). Při váze <strong>&lt; 50 kg</strong> redukce na <strong>15 mg/kg</strong> (viz posuvník nahoře).</td>
+              </tr>
+              <tr>
+                <td><strong>Morphin</strong></td>
+                <td><strong>2–5 mg i.v.</strong> titrovaně dle bolesti, TK a dechu (u opioid-naivních opatrně).</td>
+              </tr>
+              <tr>
+                <td><strong>Sufentanil</strong></td>
+                <td><strong>0,1–0,3 µg/kg i.v.</strong> titrovaně (viz přepočet nahoře; sledovat dech a SpO₂).</td>
+              </tr>
+              <tr>
+                <td><strong>Ketamin</strong></td>
+                <td>• <strong>Analgezie:</strong> <strong>0,25–0,5 mg/kg i.v.</strong> (nebo i.n.) + <strong>Midazolam 1–2 mg</strong><br>• <strong>Úvod do anestezie:</strong> <strong>1–2 mg/kg i.v.</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Propofol</strong></td>
+                <td><strong>1,5–2,5 mg/kg i.v.</strong> úvod do anestezie / sedace na UPV. <small style="color:var(--accent);">Výrazně snižuje TK (u šoku redukovat nebo volit Ketamin)!</small></td>
+              </tr>
+              <tr>
+                <td><strong>Apaurin</strong><br><small style="color:var(--muted);">diazepam</small></td>
+                <td><strong>5–10 mg i.v.</strong> titrovaně (křeče / agitace; pozor na útlum dechu a kumulaci).</td>
+              </tr>
+              <tr>
+                <td><strong>Torecan</strong><br><small style="color:var(--muted);">thiethylperazin</small></td>
+                <td><strong>6,5 mg (1 amp) i.m. nebo pomalu i.v.</strong> (antiemetikum; pozor na hypotenzi).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <h2>3. Kortikoidy a bronchodilatancia</h2>
+          <table>
+            <thead><tr><th>Léčivo</th><th>Dávkování & Cesta podání</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>Dexamed</strong><br><small style="color:var(--muted);">dexamethason</small></td>
+                <td><strong>4–16 mg i.v.</strong> dle závažnosti (alergie, otok DC, respirační stavy).</td>
+              </tr>
+              <tr>
+                <td><strong>Solu-Medrol</strong><br><small style="color:var(--muted);">methylprednisolon</small></td>
+                <td><strong>40–125 mg i.v.</strong> (exacerbace astmatu/CHOPN, alergie).</td>
+              </tr>
+              <tr>
+                <td><strong>Ventolin</strong><br><small style="color:var(--muted);">salbutamol</small></td>
+                <td><strong>Nebulizace: 2,5–5 mg</strong> doplnit FR do 4–5 ml (průtok O₂/vzduchu 6–8 l/min).</td>
+              </tr>
+              <tr>
+                <td><strong>Berodual</strong><br><small style="color:var(--muted);">fenoterol + ipratropium</small></td>
+                <td><strong>Nebulizace: 1–2 ml (20–40 kapek)</strong> doplnit FR do 4–5 ml.<br><small style="color:var(--accent);">⚠️ Pouze inhalačně – NIKDY nepodávat i.v.!</small></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card" style="margin-bottom:0;">
+          <h2>4. Kyslík a infuzní roztoky</h2>
+          <div class="info-box" style="margin-top:0;">
+            <strong>Cílové SpO₂ podle diagnózy:</strong><br>
+            • <strong>Akutní hypoxémie / trauma / KPR:</strong> vysoké FiO₂ k dosažení 94–98 %, po stabilizaci titrovat.<br>
+            • <strong>CHOPN s rizikem hyperkapnie:</strong> cílově <strong>88–92 %</strong> (hlídat vědomí a ETCO₂).<br>
+            • <strong>Otrava CO / ponoření:</strong> vždy <strong>100 % O₂</strong> (rezervoár 15 l/min) bez ohledu na SpO₂.
+          </div>
+          <div class="warn-box" style="margin-bottom:0;">
+            <strong>Ringerfundin vs. Fyziologický roztok (0,9 % NaCl):</strong><br>
+            • <strong>Ringerfundin (balancovaný krystaloid):</strong> 1. volba pro objemovou resuscitaci (titrovaně <strong>250–500 ml</strong> bolusy s přehodnocením; nezpůsobuje hyperchloremickou acidózu).<br>
+            • <strong>0,9 % NaCl (FR):</strong> nosič a ředění léků, proplachy při KPR, specifické stavy (hyponatrémie, kraniotrauma dle SOP).
+          </div>
+        </div>
+      </div>
+
+      <!-- EKG – AIM, LOKALIZACE, SGARBOSSA, BLOKÁDY -->
       <div id="cheat-ekg" class="cheat-panel">
         <div class="card">
           <h2>❤️ EKG – Akutní stavy, STEMI & Blokády</h2>
@@ -779,7 +911,7 @@
         </div>
       </div>
 
-      <!-- DOKUMENTACE RV + RZP + ZOV (VČETNĚ FOTKY) -->
+      <!-- DOKUMENTACE RV + RZP + ZOV -->
       <div id="cheat-dok" class="cheat-panel">
         <div class="card">
           <h2>📝 Vedení dokumentace EMD – TISK & ZOV</h2>
@@ -1240,6 +1372,86 @@
       window.scrollTo(0, 0);
     }
 
+    /* KALKULAČKA PRO DOSPĚLÉ LÉKY (40–150 KG) */
+    function updateAdultDrugs() {
+      const w = parseInt(document.getElementById("adult-slider").value);
+      document.getElementById("adult-weight-label").textContent = `${w} kg`;
+
+      // Noradrenalin 0,05 - 0,5 ug/kg/min -> ug/min a ml/h při 4 mg / 50 ml (80 ug/ml)
+      const norMinUg = (w * 0.05).toFixed(1);
+      const norMaxUg = (w * 0.5).toFixed(1);
+      const norMinMlH = ((w * 0.05 * 60) / 80).toFixed(1);
+      const norMaxMlH = ((w * 0.5 * 60) / 80).toFixed(1);
+
+      // Sufentanil 0,1 - 0,3 ug/kg (amp 5 ug/ml)
+      const sufMinUg = Math.round(w * 0.1);
+      const sufMaxUg = Math.round(w * 0.3);
+      const sufMinMl = ((w * 0.1) / 5).toFixed(1);
+      const sufMaxMl = ((w * 0.3) / 5).toFixed(1);
+
+      // Ketamin analgezie 0,25 - 0,5 mg/kg
+      const ketAnMin = Math.round(w * 0.25);
+      const ketAnMax = Math.round(w * 0.5);
+
+      // Ketamin úvod 1 - 2 mg/kg
+      const ketIndMin = Math.round(w * 1);
+      const ketIndMax = Math.round(w * 2);
+
+      // Propofol úvod 1,5 - 2,5 mg/kg (1% = 10 mg/ml)
+      const propMin = Math.round(w * 1.5);
+      const propMax = Math.round(w * 2.5);
+      const propMinMl = (propMin / 10).toFixed(0);
+      const propMaxMl = (propMax / 10).toFixed(0);
+
+      // Paracetamol (pod 50 kg = 15 mg/kg, jinak 1000 mg)
+      const paraText = w < 50
+        ? `${Math.round(w * 15)} mg (${(w * 1.5).toFixed(0)} ml)`
+        : `1 000 mg (100 ml)`;
+      const paraNote = w < 50 ? "Redukce 15 mg/kg (< 50 kg)" : "Standardní 1 g i.v. infuze";
+
+      // Krystaloidy bolus 5 - 10 ml/kg
+      const bolMin = Math.round(w * 5);
+      const bolMax = Math.round(w * 10);
+
+      document.getElementById("adult-drugs-grid").innerHTML = `
+        <div class="res-box">
+          <small>Noradrenalin (0,05–0,5 µg/kg/min)</small>
+          <strong>${norMinUg}–${norMaxUg} µg/min</strong>
+          <span class="sub-note">4 mg/50 ml: <strong>${norMinMlH}–${norMaxMlH} ml/h</strong></span>
+        </div>
+        <div class="res-box">
+          <small>Sufentanil (0,1–0,3 µg/kg)</small>
+          <strong>${sufMinUg}–${sufMaxUg} µg i.v.</strong>
+          <span class="sub-note">Amp 5 µg/ml: <strong>${sufMinMl}–${sufMaxMl} ml</strong></span>
+        </div>
+        <div class="res-box">
+          <small>Ketamin – Analgezie (0,25–0,5)</small>
+          <strong>${ketAnMin}–${ketAnMax} mg i.v.</strong>
+          <span class="sub-note">+ Midazolam 1–2 mg i.v.</span>
+        </div>
+        <div class="res-box">
+          <small>Ketamin – Úvod (1–2 mg/kg)</small>
+          <strong>${ketIndMin}–${ketIndMax} mg i.v.</strong>
+          <span class="sub-note">Vhodný u hypotenze / šoku</span>
+        </div>
+        <div class="res-box">
+          <small>Propofol – Úvod (1,5–2,5 mg/kg)</small>
+          <strong>${propMin}–${propMax} mg i.v.</strong>
+          <span class="sub-note">1% (10 mg/ml): <strong>${propMinMl}–${propMaxMl} ml</strong></span>
+        </div>
+        <div class="res-box">
+          <small>Paracetamol i.v.</small>
+          <strong>${paraText}</strong>
+          <span class="sub-note">${paraNote}</span>
+        </div>
+        <div class="res-box" style="grid-column: span 2;">
+          <small>Ringerfundin – Titrovaný bolus (5–10 ml/kg)</small>
+          <strong>${bolMin}–${bolMax} ml i.v.</strong>
+          <span class="sub-note">Podávat po dílčích bolusech (250–500 ml) s kontrolou TK a poslechu plic</span>
+        </div>
+      `;
+    }
+
     function updatePedimetr() {
       const age = parseInt(document.getElementById("ped-slider").value);
       let ageText = "";
@@ -1448,6 +1660,7 @@
       navigator.serviceWorker.register("./sw.js").catch(() => {});
     }
 
+    updateAdultDrugs();
     updatePedimetr();
     renderContacts();
     initDataViews();
@@ -1455,3 +1668,4 @@
   </script>
 </body>
 </html>
+      
