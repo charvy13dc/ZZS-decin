@@ -544,6 +544,24 @@
     <!-- ZÁLOŽKA 3: TAHÁKY (DLAŽDICE) -->
     <section id="tab-tahaky" class="tab-content">
       <div id="cheat-menu" class="cheat-grid">
+        <button type="button" class="cheat-tile" onclick="openCheat('ekg')">
+          <span class="cheat-tile-icon">❤️</span>
+          <span class="cheat-tile-title">EKG – AIM & Bloky</span>
+          <span class="cheat-tile-sub">STEMI lokalizace, Sgarbossa, ekvivalenty, AVB</span>
+        </button>
+
+        <button type="button" class="cheat-tile" onclick="openCheat('oxylog')">
+          <span class="cheat-tile-icon">🫁</span>
+          <span class="cheat-tile-title">Oxylog NIV</span>
+          <span class="cheat-tile-sub">Oxylog 3000 / 2000 plus – CPAP/PS nastavení</span>
+        </button>
+
+        <button type="button" class="cheat-tile" onclick="openCheat('lifepak')">
+          <span class="cheat-tile-icon">⚡</span>
+          <span class="cheat-tile-title">LIFEPAK 15 Stimulace</span>
+          <span class="cheat-tile-sub">Zevní kardiostimulace, mA, capture, sedace</span>
+        </button>
+
         <button type="button" class="cheat-tile" onclick="openCheat('icp')">
           <span class="cheat-tile-icon">🏥</span>
           <span class="cheat-tile-title">IČP sekundáry</span>
@@ -565,7 +583,7 @@
         <button type="button" class="cheat-tile" onclick="openCheat('dok')">
           <span class="cheat-tile-icon">📝</span>
           <span class="cheat-tile-title">Dok. RV+RZP & ZOV</span>
-          <span class="cheat-tile-sub">Přeposílání ZOV a kopírování polí</span>
+          <span class="cheat-tile-sub">Tabulka + přeposílání ZOV a kopírování polí</span>
         </button>
 
         <button type="button" class="cheat-tile" onclick="openCheat('umrti')">
@@ -608,7 +626,132 @@
       <button type="button" id="cheat-back-btn" class="back-btn" style="display:none;" onclick="closeCheat()">
         ← Zpět na přehled taháků
       </button>
-            <!-- IČP SEKUNDÁRY + STANICE -->
+            <!-- EKG – AIM, LOKALIZACE, SGARBOSSA, BLOKÁDY -->
+      <div id="cheat-ekg" class="cheat-panel">
+        <div class="card">
+          <h2>❤️ EKG – Akutní stavy, STEMI & Blokády</h2>
+
+          <div class="alert-box">
+            <strong>Kritéria STEMI (elevace ST v bodě J ve ≥ 2 sousedních svodech):</strong><br>
+            • <strong>V2–V3:</strong> muži ≥ 40 let <strong>≥ 2,0 mm</strong> | muži pod 40 let <strong>≥ 2,5 mm</strong> | ženy <strong>≥ 1,5 mm</strong><br>
+            • <strong>Ostatní svody:</strong> <strong>≥ 1,0 mm</strong> (V3R, V4R, V7–V9: <strong>≥ 0,5 mm</strong>)<br>
+            • <strong>KARS Ústí IČP:</strong> <span class="code-badge">59 001 110</span> (konzultace + přímé směřování)
+          </div>
+
+          <table>
+            <thead><tr><th>Lokalizace AIM</th><th>Svody (STE)</th><th>Poznámka / Riziko</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Přední stěna / Septum</strong></td><td><strong>V1–V4</strong> (V1–V6)</td><td>RIA (LAD) – riziko kardiogenního šoku, LBBB</td></tr>
+              <tr><td><strong>Spodní stěna</strong></td><td><strong>II, III, aVF</strong></td><td>Vždy dotoč <strong>V4R</strong> (infarkt PK → <strong>NE nitráty!</strong>)</td></tr>
+              <tr><td><strong>Boční stěna</strong></td><td><strong>I, aVL, V5–V6</strong></td><td>RCx / diagonální větev</td></tr>
+              <tr><td><strong>Zadní stěna</strong></td><td>Deprese <strong>V1–V3</strong> + R/S &gt; 1</td><td>Dotoč <strong>V7–V9</strong> (elevace ≥ 0,5 mm = STEMI!)</td></tr>
+            </tbody>
+          </table>
+
+          <div class="warn-box">
+            <strong>STEMI ekvivalenty (okamžitě konzultovat KARS i bez klasických STE):</strong><br>
+            • <strong>De Winter:</strong> hluboké vzestupné deprese ST ve V1–V6 + vysoké symetrické hrotnaté vlny T (proximální uzávěr RIA).<br>
+            • <strong>Wellens (typ A/B):</strong> bifázické nebo hluboce negativní T ve V2–V3 po odeznění bolesti (kritická stenóza RIA).<br>
+            • <strong>Kmen ACS / 3-vessel:</strong> difuzní deprese ST ≥ 6 svodů + elevace ST v <strong>aVR</strong> (a V1).
+          </div>
+
+          <div class="info-box">
+            <strong>Sgarbossa / Smithova kritéria (AIM při LBBB nebo stimulovaném rytmu):</strong><br>
+            1. Konkordantní elevace ST <strong>≥ 1 mm</strong> ve svodech s pozitivním QRS (5 bodů).<br>
+            2. Konkordantní deprese ST <strong>≥ 1 mm</strong> ve V1–V3 (3 body).<br>
+            3. Diskordantní elevace ST <strong>≥ 25 % hloubky S kmitu</strong> (ST/S poměr ≤ -0,25).
+          </div>
+
+          <div class="card" style="background:#f8fafc;margin-bottom:0;">
+            <strong>AV blokády – rychlý přehled:</strong><br>
+            <span style="font-size:13px;">
+              • <strong>AVB I. st.:</strong> PQ &gt; 0,20 s (každé P převedeno).<br>
+              • <strong>AVB II. st. Mobitz I (Wenckebach):</strong> postupné prodlužování PQ až výpadek QRS (benignější).<br>
+              • <strong>AVB II. st. Mobitz II:</strong> konstantní PQ, náhlé výpadky QRS (<strong>riziko přechodu do AVB III</strong> – připravit pacer!).<br>
+              • <strong>AVB III. st. (kompletní):</strong> síňo-komorová disociace (P a QRS nezávisle). Nestabilní → <strong>Atropin 0,5 mg i.v.</strong> (max 3 mg) → <strong>Adrenalin 2–10 mcg/min</strong> nebo <strong>zevní stimulace LP 15</strong>.
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- OXYLOG 3000 / 2000 PLUS PRO NIV -->
+      <div id="cheat-oxylog" class="cheat-panel">
+        <div class="card">
+          <h2>🫁 Oxylog 3000 / 2000 plus – Nastavení NIV</h2>
+
+          <div class="info-box">
+            <strong>Startovací nastavení NIV (SPN-CPAP / PS):</strong><br>
+            • <strong>Režim:</strong> <strong>SPN-CPAP</strong> (s tlakovou podporou <strong>ΔPsupp / ASB</strong>)<br>
+            • <strong>PEEP (CPAP):</strong> start <strong>5 mbar</strong> (u kardiálního plicního edému zvýšit na <strong>7–10 mbar</strong>)<br>
+            • <strong>ΔPsupp / ASB (tlaková podpora nad PEEP):</strong> start <strong>5–8 mbar</strong> (u hyperkapnie / CHOPN <strong>8–12 mbar</strong>; celkový Ppeak = PEEP + ΔPsupp)<br>
+            • <strong>FiO₂:</strong> plicní edém <strong>60–100 %</strong> (cíl SpO₂ 94–98 %) | CHOPN / hyperkapnie <strong>30–40 %</strong> (cíl SpO₂ <strong>88–92 %</strong>)<br>
+            • <strong>Trigger:</strong> <strong>3 l/min</strong> (citlivý, ale bez autotriggeringu)<br>
+            • <strong>Rampa (Slope):</strong> střední (cca <strong>0,2 s</strong> – u dušného pacienta s vysokou dechovou prací rychlejší rampa)
+          </div>
+
+          <table>
+            <thead><tr><th>Přístroj</th><th>Postup zapnutí NIV & Specifika</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>Oxylog 3000 / 3000 plus</strong></td>
+                <td>
+                  1. Zvol režim <strong>SPN-CPAP</strong> → stiskni <strong>Nastavení (Settings)</strong> → zapni <strong>NIV = ON (Zap.)</strong> (aktivuje kompenzaci úniků kolem masky až do 25–30 l/min a potlačí falešné alarmy těsnosti).<br>
+                  2. Nastav <strong>PEEP</strong>, <strong>ΔPsupp</strong>, <strong>FiO₂</strong> a <strong>Pmax</strong> (25–30 mbar).<br>
+                  3. Sleduj vydechovaný dechový objem <strong>Vte</strong> (cíl <strong>6–8 ml/kg</strong> ideální váhy).
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Oxylog 2000 plus</strong></td>
+                <td>
+                  1. Otoč volič režimu na <strong>SPN-CPAP / PS</strong>.<br>
+                  2. Nemá samostatné menu <em>NIV ON</em> – vyžaduje <strong>dobré utěsnění masky</strong> (použij NIV masku bez výdechového portu v masce, výdechový ventil je v okruhu přístroje!).<br>
+                  3. Otočnými knoflíky nastav <strong>PEEP</strong> (5–8 mbar), <strong>ΔPsupp</strong> (5–10 mbar), <strong>FiO₂</strong> a horní limit tlaku <strong>Pmax</strong> (25–30 mbar).
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="alert-box">
+            <strong>Kdy NIV NEPOUŽÍT (kontraindikace):</strong><br>
+            • Zástava dechu, bezvědomí / neschopnost chránit dýchací cesty (GCS ≤ 8), zvracení / krvácení do GIT.<br>
+            • Těžká hemodynamická nestabilita / šok, nedrenovaný pneumotorax, obličejové trauma.
+          </div>
+        </div>
+      </div>
+
+      <!-- LIFEPAK 15 – ZEVNÍ KARDIOSTIMULACE -->
+      <div id="cheat-lifepak" class="cheat-panel">
+        <div class="card">
+          <h2>⚡ LIFEPAK 15 – Zevní kardiostimulace (Pacer)</h2>
+
+          <div class="alert-box">
+            <strong>⚠️ POVINNÁ PODMÍNKA PRO FUNKCI PACERU:</strong><br>
+            Musíš mít připojený <strong>4svodový EKG kabel (končetinové svody)</strong> A ZÁROVEŇ <strong>nalepené defibrilační/stimulační elektrody (QUIK-COMBO)</strong>. Bez EKG kabelu LIFEPAK 15 nevidí R-kmity a stimulaci nespustí!
+          </div>
+
+          <ol style="padding-left:18px;font-size:13.5px;">
+            <li><strong>Nalepení elektrod:</strong> Ideálně <strong>Antero-Posterior (AP)</strong> – přední vlevo od sterna nad hrotem (V2–V3), zadní pod levou lopatku (alternativně klasicky Antero-Lateral).</li>
+            <li><strong>Analgosedace (u vědomého pacienta před spuštěním):</strong><br>
+              • <strong>Midazolam 2–5 mg i.v.</strong> + <strong>Fentanyl 50–100 mcg i.v.</strong> (nebo <strong>Ketamin 25 mg + Midazolam 1–2 mg</strong>).</li>
+            <li><strong>Spuštění režimu PACER:</strong><br>
+              • Stiskni tlačítko <strong>PACER</strong> (zelená sekce vpravo dole).<br>
+              • Zkontroluj, že na displeji jsou <strong>trojúhelníčky (sense markery)</strong> nad každým vlastním R-kmitem (případně změň svod II / I / III).</li>
+            <li><strong>Nastavení frekvence (RATE):</strong><br>
+              • Tlačítkem <strong>RATE</strong> (nebo otočným voličem) nastav <strong>60–80 / min</strong> (výchozí bývá 60/min).</li>
+            <li><strong>Nastavení proudu (CURRENT – mA):</strong><br>
+              • Tlačítkem <strong>CURRENT</strong> zvyšuj proud po <strong>5–10 mA</strong> (obvyklý práh zachycení bývá <strong>40–80 mA</strong>), dokud nedosáhneš:<br>
+              &nbsp;&nbsp;1) <strong>Elektrického capture:</strong> za každým stimulačním hrotem (spike) následuje široký QRS komplex + vlna T.<br>
+              &nbsp;&nbsp;2) <strong>Mechanického capture:</strong> ověř <strong>hmatným pulzem na a. femoralis nebo a. carotis</strong> (nejen záškuby svalů hrudníku!).</li>
+            <li><strong>Bezpečnostní rezerva:</strong> Po dosažení spolehlivého capture přidej <strong>+10 % proudu (cca +5 až 10 mA)</strong>.</li>
+          </ol>
+
+          <div class="warn-box" style="margin-bottom:0;">
+            <strong>Poznámka k defibrilaci během stimulace:</strong> Pokud pacient přejde do VF/pVT, stiskni rovnou <strong>CHARGE / SHOCK</strong> – LIFEPAK 15 stimulaci automaticky přeruší a provede výboj přes stejné elektrody.
+          </div>
+        </div>
+      </div>
+
+      <!-- IČP SEKUNDÁRY + STANICE -->
       <div id="cheat-icp" class="cheat-panel">
         <div class="card">
           <h2>🏥 IČP pro sekundární transporty – Cílová pracoviště</h2>
@@ -636,11 +779,15 @@
         </div>
       </div>
 
-      <!-- DOKUMENTACE RV + RZP + ZOV -->
+      <!-- DOKUMENTACE RV + RZP + ZOV (VČETNĚ FOTKY) -->
       <div id="cheat-dok" class="cheat-panel">
         <div class="card">
           <h2>📝 Vedení dokumentace EMD – TISK & ZOV</h2>
           <p style="font-size:12px;color:var(--muted);margin-top:0;">Kopírování tiskových, datových polí a ZOV při součinnosti (Vzdělávací centrum ZZS ÚK):</p>
+
+          <div class="photo-box">
+            <img src="dokumentace.jpeg" alt="Návod – Vedení dokumentace EMD, TISK a ZOV" />
+          </div>
 
           <div class="info-box">
             <strong>1. SPOLEČNÝ ZÁSAH RV + RZP</strong><br>
@@ -844,13 +991,11 @@
 
           <div class="stryker-map-wrap">
             <img src="stryker1.jpeg" alt="Nosítka Stryker – QR kódy videonávodů" />
-            <!-- Klikací zóny nad QR kódy řádek 1 (Video 1–5) -->
             <a href="https://youtu.be/tiolDymvGRc" target="_blank" class="qr-hotspot" style="left:4%;top:13.5%;width:18%;height:26%;" title="Video 1 – Představení nosítek"></a>
             <a href="https://youtu.be/tsiHnnos3dI" target="_blank" class="qr-hotspot" style="left:22.5%;top:13.5%;width:18%;height:26%;" title="Video 2 – Manuální ovládání"></a>
             <a href="https://youtu.be/HiLl-CI1gRA?is=MxykinvLTJg306Rd" target="_blank" class="qr-hotspot" style="left:41%;top:13.5%;width:18%;height:26%;" title="Video 3 – Vykládání nosítek"></a>
             <a href="https://youtu.be/43a_1ces1bM" target="_blank" class="qr-hotspot" style="left:59.5%;top:13.5%;width:18%;height:26%;" title="Video 4 – Nakládání nosítek"></a>
             <a href="https://youtu.be/DIJXU8Da08k" target="_blank" class="qr-hotspot" style="left:78%;top:13.5%;width:18%;height:26%;" title="Video 5 – Výměna baterie"></a>
-            <!-- Klikací zóny nad QR kódy řádek 2 (Video 6–10) -->
             <a href="https://youtu.be/6ZOtEtKG7iM" target="_blank" class="qr-hotspot" style="left:4%;top:41%;width:18%;height:26%;" title="Video 6 – Ovládání nosítek"></a>
             <a href="https://youtu.be/q493LcHG1mY" target="_blank" class="qr-hotspot" style="left:22.5%;top:41%;width:18%;height:26%;" title="Video 7 – Ovládání powerloadu"></a>
             <a href="https://youtu.be/MEXq9zOymz8" target="_blank" class="qr-hotspot" style="left:41%;top:41%;width:18%;height:26%;" title="Video 8 – Nefunkční nosítka"></a>
@@ -952,6 +1097,10 @@
       <div id="whatsapp-groups-list"></div>
 
       <div class="cat-title">📱 Výjezdové aplikace</div>
+      <a id="link-pmcardio" href="#" target="_blank" class="hub-btn">
+        <div class="hub-icon" style="background:#fee2e2;">❤️</div>
+        <div><strong>PMcardio – AI analýza 12svodového EKG</strong><br><small style="color:var(--muted);">Certifikovaná aplikace pro vyhodnocení EKG z fotky</small></div>
+      </a>
       <a id="link-accura" href="#" target="_blank" class="hub-btn">
         <div class="hub-icon" style="background:#e0f2fe;">🧪</div>
         <div><strong>Accura (Linde Gas – O₂ lahve)</strong><br><small style="color:var(--muted);">Otevřít aplikaci Accura v telefonu</small></div>
@@ -1225,6 +1374,9 @@
 
     function initDataViews() {
       const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+      document.getElementById("link-pmcardio").href = isIOS
+        ? "https://apps.apple.com/cz/search?term=PMcardio"
+        : "https://play.google.com/store/search?q=PMcardio&c=apps";
       document.getElementById("link-accura").href = isIOS
         ? "https://apps.apple.com/cz/search?term=Accura%20Linde"
         : "https://play.google.com/store/search?q=Accura+Linde&c=apps";
