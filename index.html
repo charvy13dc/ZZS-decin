@@ -388,6 +388,19 @@
     .cheat-panel { display: none; }
     .cheat-panel.active { display: block; }
 
+    /* BAREVNÉ KARTY PRO START TŘÍDĚNÍ */
+    .triage-badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: 800;
+      font-size: 12px;
+    }
+    .t-red { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
+    .t-yellow { background: #fef3c7; color: #b45309; border: 1px solid #fcd34d; }
+    .t-green { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
+    .t-black { background: #1e293b; color: #f8fafc; }
+
     /* KLIKACÍ PLAKÁT STRYKER QR */
     .stryker-map-wrap {
       position: relative;
@@ -519,7 +532,7 @@
   <header>
     <div class="brand">
       <span class="badge-zzs">ZZS ÚK</span>
-      <h1>Stanice Děčín <small style="font-weight:400;opacity:0.65;font-size:12px;">v18</small></h1>
+      <h1>Stanice Děčín <small style="font-weight:400;opacity:0.65;font-size:12px;">v19</small></h1>
     </div>
     <div id="net-status" class="status-pill">● ONLINE</div>
   </header>
@@ -671,6 +684,18 @@
           <span class="cheat-tile-sub">Posuvník váhy 40–150 kg + přehled léků v PNP</span>
         </button>
 
+        <button type="button" class="cheat-tile" onclick="openCheat('start-triaz')">
+          <span class="cheat-tile-icon">🚨</span>
+          <span class="cheat-tile-title">START Třídění (HPO)</span>
+          <span class="cheat-tile-sub">Hromadné neštěstí, priority barev & JumpSTART</span>
+        </button>
+
+        <button type="button" class="cheat-tile" onclick="openCheat('triaz-tc')">
+          <span class="cheat-tile-icon">🏥</span>
+          <span class="cheat-tile-title">Triáž na Traumacentrum</span>
+          <span class="cheat-tile-sub">Kritéria triáž pozitivního pacienta (TC MNUL)</span>
+        </button>
+
         <button type="button" class="cheat-tile" onclick="openCheat('ekg')">
           <span class="cheat-tile-icon">❤️</span>
           <span class="cheat-tile-title">EKG – AIM & Bloky</span>
@@ -690,7 +715,7 @@
         </button>
 
         <button type="button" class="cheat-tile" onclick="openCheat('icp')">
-          <span class="cheat-tile-icon">🏥</span>
+          <span class="cheat-tile-icon">📋</span>
           <span class="cheat-tile-title">IČP sekundáry</span>
           <span class="cheat-tile-sub">Cílová oddělení MN Ústí, Praha a stanice</span>
         </button>
@@ -753,7 +778,120 @@
       <button type="button" id="cheat-back-btn" class="back-btn" style="display:none;" onclick="closeCheat()">
         ← Zpět na přehled taháků
       </button>
-            <!-- NOVÝ TAHÁK: DÁVKOVÁNÍ LÉKŮ PRO DOSPĚLÉ (S POSUVNÍKEM HMOTNOSTI) -->
+            <!-- NOVÝ TAHÁK: START TŘÍDĚNÍ (HROMADNÉ NEŠTĚSTÍ – HPO) -->
+      <div id="cheat-start-triaz" class="cheat-panel">
+        <div class="card">
+          <h2>🚨 START Třídění (Hromadné neštěstí – HPO)</h2>
+          <p style="font-size:12.5px;color:var(--muted);margin-top:0;">Rychlý algoritmus prvotního třídění raněných na místě (max. 30–60 s na osobu):</p>
+
+          <ol style="padding-left:18px;font-size:13.5px;">
+            <li style="margin-bottom:10px;">
+              <strong>1. Chodící pacienti:</strong><br>
+              Hlasitá výzva: <em>„Kdo můžete chodit, pojďte za mnou / k určenému bodu!“</em><br>
+              • Všichni, kdo odejdou po svých → <span class="triage-badge t-green">ZELENÁ (III. priorita)</span> (později přetřídit).
+            </li>
+            <li style="margin-bottom:10px;">
+              <strong>2. Dýchání (u nechodících):</strong><br>
+              • <strong>Nedýchá?</strong> → Zprůchodni dýchací cesty (záklon hlavy / trojitý manévr):<br>
+              &nbsp;&nbsp;– <em>Stále nedýchá?</em> → <span class="triage-badge t-black">ČERNÁ (IV. priorita)</span> <em>(u dospělých při HPO nezahajovat KPR)</em>.<br>
+              &nbsp;&nbsp;– <em>Začal dýchat po zprůchodnění?</em> → <span class="triage-badge t-red">ČERVENÁ (I. priorita)</span>.<br>
+              • <strong>Dýchá spontánně?</strong> → Změř dechovou frekvenci:<br>
+              &nbsp;&nbsp;– <strong>&gt; 30 dechů/min</strong> (nebo &lt; 10/min) → <span class="triage-badge t-red">ČERVENÁ</span>.<br>
+              &nbsp;&nbsp;– <strong>≤ 30 dechů/min</strong> → pokračuj na <strong>Krevní oběh</strong>.
+            </li>
+            <li style="margin-bottom:10px;">
+              <strong>3. Krevní oběh (Perfuze):</strong><br>
+              Hmatný pulz na <em>a. radialis</em> / kapilární návrat <strong>≤ 2 s</strong>:<br>
+              • <strong>Nehmatný pulz</strong> na <em>a. radialis</em> (nebo návrat &gt; 2 s) → Zastav masivní zevní krvácení (turniket / tlakový obvaz) + <span class="triage-badge t-red">ČERVENÁ</span>.<br>
+              • <strong>Hmatný pulz</strong> na <em>a. radialis</em> (návrat ≤ 2 s) → pokračuj na <strong>Vědomí</strong>.
+            </li>
+            <li>
+              <strong>4. Vědomí (Mentální stav):</strong><br>
+              Jednoduchý povel (<em>„Stiskněte mi ruku / otevřete oči“</em>):<br>
+              • <strong>Nevyhoví / porucha vědomí</strong> → <span class="triage-badge t-red">ČERVENÁ</span>.<br>
+              • <strong>Vyhoví / orientovaný</strong> → <span class="triage-badge t-yellow">ŽLUTÁ (II. priorita)</span>.
+            </li>
+          </ol>
+
+          <table>
+            <thead><tr><th>Priorita / Barva</th><th>Význam & Odsun</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><span class="triage-badge t-red">I. ČERVENÁ</span></td>
+                <td><strong>Okamžitá péče:</strong> přímé ohrožení života, transport jako první.</td>
+              </tr>
+              <tr>
+                <td><span class="triage-badge t-yellow">II. ŽLUTÁ</span></td>
+                <td><strong>Naléhavá péče:</strong> vážná poranění bez bezprostředního selhávání vitálních funkcí.</td>
+              </tr>
+              <tr>
+                <td><span class="triage-badge t-green">III. ZELENÁ</span></td>
+                <td><strong>Odkladná péče:</strong> chodící („Walking wounded“), drobná poranění.</td>
+              </tr>
+              <tr>
+                <td><span class="triage-badge t-black">IV. ČERNÁ</span></td>
+                <td><strong>Exitus / Moribundní:</strong> nedýchá ani po zprůchodnění DC.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="info-box" style="margin-bottom:0;">
+            <strong>👶 JumpSTART (specifika pro děti):</strong><br>
+            • U dítěte, které po zprůchodnění DC nedýchá, ale má hmatný pulz, podej <strong>5 umělých vdechů</strong> (naskočí dech → <strong>ČERVENÁ</strong>, jinak <strong>ČERNÁ</strong>).<br>
+            • Dechová frekvence pro <strong>ČERVENOU</strong> u dětí: <strong>&lt; 15 nebo &gt; 45 dechů/min</strong>.
+          </div>
+        </div>
+      </div>
+
+      <!-- NOVÝ TAHÁK: TRIÁŽ NA TRAUMACENTRUM (TRIÁŽ POZITIVNÍ) -->
+      <div id="cheat-triaz-tc" class="cheat-panel">
+        <div class="card">
+          <h2>🏥 Triáž na Traumacentrum (Triáž pozitivní)</h2>
+
+          <div class="alert-box">
+            <strong>Kdy je pacient TRIÁŽ POZITIVNÍ:</strong><br>
+            Splňuje-li <strong>alespoň jedno</strong> z fyziologických, anatomických nebo mechanických kritérií níže → přímé směřování do <strong>Traumacentra MN Ústí nad Labem</strong> (IČP <span class="code-badge">59 001 573</span>) po avízu.
+          </div>
+
+          <h3 style="font-size:14px;margin:12px 0 6px;color:var(--accent);">1. Fyziologická kritéria (selhávání vitálních funkcí)</h3>
+          <ul style="padding-left:18px;font-size:13.5px;margin-top:4px;">
+            <li><strong>Vědomí:</strong> <strong>GCS ≤ 13</strong> (nebo pokles GCS o ≥ 2 body během zásahu).</li>
+            <li><strong>Krevní tlak:</strong> <strong>TK systolický &lt; 90 mmHg</strong> (u dětí pod věkovou normu) nebo tepová frekvence <strong>TF &gt; 120/min</strong> (šokový index &gt; 1).</li>
+            <li><strong>Dýchání:</strong> Dechová frekvence <strong>&lt; 10 nebo &gt; 29 dechů/min</strong> (u kojenců &lt; 20/min), nutnost podpory dýchání nebo UPV.</li>
+          </ul>
+
+          <h3 style="font-size:14px;margin:12px 0 6px;color:var(--accent);">2. Anatomická kritéria (závažná poranění)</h3>
+          <ul style="padding-left:18px;font-size:13.5px;margin-top:4px;">
+            <li><strong>Penetrující poranění</strong> hlavy, krku, trupu a končetin proximálně od lokte a kolene.</li>
+            <li><strong>Nestabilní hrudník</strong> (<em>flail chest</em> – sériová zlomenina žeber s paradoxním dýcháním), suspektní hemothorax / tenzní PNO.</li>
+            <li><strong>Zlomeniny dvou a více dlouhých kostí</strong> (femur, humerus).</li>
+            <li><strong>Nestabilní zlomenina pánve.</strong></li>
+            <li><strong>Amputace</strong> končetiny proximálně od zápěstí/kotníku nebo rozdrcená / devitalizovaná / bezpulzní končetina.</li>
+            <li><strong>Ochrnutí / paréza</strong> končetin (podezření na poranění míchy).</li>
+            <li><strong>Otevřená nebo vpáčená zlomenina lebky.</strong></li>
+            <li><strong>Kombinace traumatu s popáleninami</strong> (≥ 20 % TBSA u dospělých, ≥ 10 % u dětí nebo inhalační trauma).</li>
+          </ul>
+
+          <h3 style="font-size:14px;margin:12px 0 6px;color:var(--blue);">3. Mechanismus úrazu (vysokoenergetické trauma)</h3>
+          <ul style="padding-left:18px;font-size:13.5px;margin-top:4px;">
+            <li><strong>Pád z výšky:</strong> Dospělí <strong>&gt; 6 m</strong> (cca 2 patra), děti <strong>&gt; 3 m</strong> (nebo 2–3× výška dítěte).</li>
+            <li><strong>Dopravní nehoda (DN):</strong><br>
+              – Deformace kabiny / intruze do prostoru pro cestující <strong>&gt; 30 cm</strong> na straně pacienta (nebo &gt; 45 cm kdekoli).<br>
+              – <strong>Katapultáž</strong> (vymrštění) z vozidla nebo <strong>úmrtí</strong> jiného pasažéra ve stejném voze.<br>
+              – Doba vyprošťování <strong>&gt; 20 minut</strong>.</li>
+            <li><strong>Sražený chodec / cyklista / motocyklista:</strong> Náraz vozidla v rychlosti <strong>&gt; 30 km/h</strong> (odhození / přejetí), pád z motocyklu <strong>&gt; 30 km/h</strong>.</li>
+          </ul>
+
+          <div class="warn-box" style="margin-bottom:0;">
+            <strong>4. Modifikátory (snižují práh pro směrování do TC):</strong><br>
+            • <strong>Věk &gt; 55 let</strong> nebo <strong>děti</strong>.<br>
+            • <strong>Antikoagulační léčba</strong> (Warfarin, Eliquis, Xarelto, Pradaxa) nebo poruchy srážlivosti (vysoké riziko nitrolebního krvácení i při menším úrazu hlavy).<br>
+            • <strong>Těhotenství</strong> (&gt; 20. týden).
+          </div>
+        </div>
+      </div>
+
+      <!-- DÁVKOVÁNÍ LÉKŮ PRO DOSPĚLÉ (S POSUVNÍKEM HMOTNOSTI) -->
       <div id="cheat-leky-dosp" class="cheat-panel">
         <div class="card">
           <div class="ped-header">
@@ -1368,7 +1506,7 @@
 
       <div class="cat-title">🔒 Zabezpečení</div>
       <div class="card">
-        <p style="font-size:13px;color:var(--muted);margin-top:0;">Aplikace je uložena v paměti telefonu a funguje 100 % i bez mobilního signálu v terénu (Verze v18).</p>
+        <p style="font-size:13px;color:var(--muted);margin-top:0;">Aplikace je uložena v paměti telefonu a funguje 100 % i bez mobilního signálu v terénu (Verze v19).</p>
         <button onclick="lockApp()" style="width:100%;padding:12px;border-radius:10px;border:none;background:var(--primary);color:#fff;font-weight:700;font-size:14px;cursor:pointer;">
           🔒 Uzamknout aplikaci (vyžadovat PIN)
         </button>
